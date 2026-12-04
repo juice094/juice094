@@ -1,6 +1,6 @@
 # 学习笔记库
 
-> 周景潇 | 数据科学与大数据技术 · 本科 2027 届 | Rust / AI Agent / 分布式系统
+> 周景潇 | 数据科学与大数据技术 · 本科 2027 届 | Rust / AI Agent / Java 后端 / 分布式系统
 
 这个目录是我在准备实习和深入学习过程中整理的技术笔记，公开出来希望能给后来学习的同学一些参考。
 
@@ -10,36 +10,22 @@
 
 ```
 notes/
-├── 学习路线图/            # 三个主力项目的技术学习路径
-│   ├── clarity-developer-roadmap.md
-│   ├── devbase-developer-roadmap.md
-│   └── syncthing-rust-developer-roadmap.md
-│
-├── 项目面试攻略/          # 项目相关的技术问题与个人理解
-│   ├── clarity-interview-guide.md
-│   ├── devbase-interview-guide.md
-│   ├── syncthing-rust-interview-guide.md
-│   ├── clarity-audit-report.md
-│   ├── clarity-job-mapping.md
-│   ├── syncthing-rust-exploration-report.md
-│   ├── devbase-exploration-report.md
-│   └── 项目改进建议-低成本补强清单.md
-│
-├── 通用八股/              # 计算机基础与核心技术笔记
-│   ├── rust-八股文.md
-│   ├── ai-agent-八股文.md
-│   ├── systems-八股文.md
-│   └── backend-综合八股文.md
-│
-└── 面经/                  # 面试实战经验与个人复盘
-    ├── AI-Agent工程师面经.md
-    └── Rust后端面经.md
+├── 学习路线图/            # 三个主力项目的技术学习路径（手写）
+├── 项目面试攻略/          # 项目相关的技术问题与个人理解（手写 + AI 辅助）
+├── 通用八股/              # 计算机基础与核心技术笔记（手写）
+│   └── 专题复习/          # Java 后端专题系列 27 篇：Redis/Kafka/MyBatis/Spring/Kafka/微服务…（手写 + AI 辅助整理）
+├── 面经/                  # 面试实战经验与个人复盘（手写）
+│   └── 面试速查/          # 速查系列 9 篇：Java 核心/MySQL 手册/牛客知识点/算法/术语词表（手写整理）
+├── 课堂笔记/              # 课程笔记整理系列 25 篇（2026-09 ~ 11）：Spring/Vue/微服务/Kafka/分库分表/Spring AI（手写 + AI 辅助整理）
+├── 课程BASE/              # 课程知识基座系列 15 篇：Java 基础→容器→IO→并发→数据库→MyBatis→服务端→Vue→微服务→AI-Agent（手写 + AI 辅助整理）
+└── 项目练习/              # 课程项目实战记录 20 篇：Vue 项目一/二 Day1-10、考试系统设计、MyBatis 调试（手写）
 ```
 
----
+## 来源与许可说明
 
-## 说明
-
-这些笔记不是标准答案，只是我个人在学习过程中的理解和整理。如果你发现错误或者有更好的解释，欢迎通过 GitHub Issues 交流。
+- 课堂笔记 / 课程BASE / 专题复习 / 面试速查 / 项目练习五个系列于 2026-12-04 从个人 Obsidian 笔记库选材迁入，逐文件过了敏感信息与转载筛查：**剔除**第三方出品材料（培训机构面试宝典、CSDN 转载、外部参考）、内部工具相关内容与占位 stub；两处内部路径/工具名已脱敏改写。
+- 笔记不是标准答案，只是我个人在学习过程中的理解和整理；部分整理稿有 AI 辅助（逐系列见上表标注），事实性内容以官方文档为准。
+- 原文为 Obsidian 格式：`[[wikilink]]` 与 `![[图片]]` 引用在 GitHub 上不解析（图片存于原笔记库未随迁），阅读时忽略即可。
+- 发现错误或有更好的解释，欢迎通过 GitHub Issues 交流。
 
 核心项目文档请查看 [`projects/`](../projects/)。

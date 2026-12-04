@@ -29,11 +29,11 @@ V = X * W_v  (Value: 我的内容)
 
 ### 1.2 Tokenization
 
-| 方法 | 原理 | 代表模型 |
-|------|------|---------|
-| BPE | 从字符开始，合并高频字符对 | GPT 系列 |
+| 方法            | 原理                 | 代表模型      |
+| ------------- | ------------------ | --------- |
+| BPE           | 从字符开始，合并高频字符对      | GPT 系列    |
 | SentencePiece | BPE/Unigram + 空格处理 | LLaMA, T5 |
-| tiktoken | BPE 变体，速度优化 | OpenAI 模型 |
+| tiktoken      | BPE 变体，速度优化        | OpenAI 模型 |
 
 **面试要点**：Tokenization 影响 —— 中文 token 效率低于英文（一个汉字 = 1-2 token vs 一个英文词 = 1-3 token）、多语言、代码 tokenization 的质量直接影响推理效果。
 
