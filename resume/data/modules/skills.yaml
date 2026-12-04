@@ -1,0 +1,25 @@
+# 模块：技术能力
+_meta:
+  provenance: ai-assembled-human-verified
+  updated: 2026-12-04
+  source: data/master-internal.md §1；数据与 ML 行回填自 zh.md（课程与论文实测）
+
+skills:
+  - category: 企业后端（Java）
+    items: [Spring Boot, Spring AI, MyBatis-Plus, MySQL, Redis, Flyway, Docker Compose, JUnit 5 / Mockito]
+  - category: 异步与网络（Rust）
+    items: [Tokio, Axum, Tower, reqwest, WebSocket, rustls]
+  - category: 存储与检索
+    items: [SQLite, rusqlite, Tantivy, BM25, embedding 向量搜索]
+  - category: AI Agent
+    items: [ReAct / Plan 双模式, MCP 协议, Multi-Agent 编排, RAG 检索增强]
+  - category: 数据与 ML
+    items: [Python, PyTorch, 数据分析, 统计检验, 可视化]
+  - category: 分布式与 P2P
+    items: [BEP 协议, STUN, UPnP, Relay, NAT 穿透]
+  - category: 跨平台 UI
+    items: [egui, ratatui, UniFFI, Tauri, WebView2]
+  - category: 安全
+    items: [ChaCha20-Poly1305, TLS 1.3, 自签名设备证书]
+  - category: 工程化
+    items: [Cargo Workspace, Maven, GitHub Actions, Clippy, tracing, criterion]

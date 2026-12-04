@@ -3,8 +3,10 @@ name: Build Resume PDF
 on:
   push:
     paths:
-      - 'resume/zh.md'
-      - 'resume/en.md'
+      - 'resume/data/**'
+      - 'resume/configs/**'
+      - 'resume/templates/**'
+      - 'resume/build.py'
   workflow_dispatch:
 
 jobs:
@@ -13,32 +15,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Pandoc
-        run: sudo apt-get update && sudo apt-get install -y pandoc texlive-xetex texlive-latex-recommended texlive-latex-extra
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
 
-      - name: Build Chinese Resume
-        if: hashFiles('resume/zh.md') != ''
-        run: |
-          pandoc resume/zh.md \
-            -o resume/zh.pdf \
-            --pdf-engine=xelatex \
-            -V mainfont="Noto Serif CJK SC" \
-            -V geometry:margin=1in \
-            -V fontsize=11pt
+      - name: Install Python deps
+        run: pip install pyyaml jinja2
 
-      - name: Build English Resume
-        if: hashFiles('resume/en.md') != ''
-        run: |
-          pandoc resume/en.md \
-            -o resume/en.pdf \
-            --pdf-engine=xelatex \
-            -V geometry:margin=1in \
-            -V fontsize=11pt
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v4
 
-      - name: Commit PDFs
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "actions@github.com"
-          git add resume/zh.pdf resume/en.pdf 2>/dev/null || true
-          git diff --staged --quiet || git commit -m "ci: auto-build resume PDFs"
-          git push
+      - name: Build all resume configs
+        run: python resume/build.py --all --md --pdf
+
+      - name: Upload PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-pdfs
+          path: resume/output/*.pdf

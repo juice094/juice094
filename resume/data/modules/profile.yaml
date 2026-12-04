@@ -1,0 +1,26 @@
+# 模块：个人信息与教育背景
+_meta:
+  provenance: handwritten        # 事实由宿提供
+  updated: 2026-12-04
+
+profile:
+  name: 周景潇
+  name_en: Zhou Jingxiao
+  title: 数据科学与大数据技术 · 大三在读 · 本科 2027 届
+  locations: 上海 / 北京 / 深圳 / 杭州 / 成都
+  phone: "13626566112"
+  email: "humiao2007@gmail.com"
+  github: "juice094"
+  github_url: "https://github.com/juice094"
+  default_intent: "AI Agent 开发 / 后端系统开发 / 智能体平台研发"
+
+education:
+  school: 甘肃农业大学
+  college: 信息科学技术学院
+  major: 数据科学与大数据技术
+  degree: 工学学士
+  period: 2023.09 — 2027.06
+  gpa: "83"
+  core_gpa: "86"
+  rank: 专业前 10%
+  courses: 数据结构与算法、操作系统、计算机网络、数据库原理、分布式系统、机器学习

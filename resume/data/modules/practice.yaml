@@ -1,0 +1,11 @@
+# 模块：工程实践（B 级素材压缩区，每条一行，不单列项目；口径见阴版台账 §1.6）
+_meta:
+  provenance: ai-assembled-human-verified
+  updated: 2026-12-04
+  source: data/master-internal.md §1.6
+
+practice:
+  - text: AI 编程助手桥接网关：工具发现惰性化改造 + 命令执行分级许可框架；网关侧 473 条测试全绿（2026-12 实测）。
+  - text: Spring AI 对话记忆体系源码级修复：定位压缩区间重复计算等三处缺陷，补测试至 9 条全绿并做变异验证。
+  - text: Tauri / WebView2 薄壳双端实践：桌面壳令牌自举、托盘常驻、单实例（体积远小于官方 Electron 壳）；Android 壳白屏双根因修复，模拟器全链实证。
+  - text: 本地代码补全模型调优：自建模型变体烘焙停止序列，根治内联补全的重复闭括号与多行幻觉续写。

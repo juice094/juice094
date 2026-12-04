@@ -23,9 +23,10 @@ license: MIT
 ### 1. 定位文件
 
 默认检查路径：
-- PDF：`C:/Users/22414/dev/juice094/resume/*.pdf`
-- Markdown 源文件：`C:/Users/22414/dev/juice094/resume/zh-*.md`
-- LaTeX 模板：`C:/Users/22414/dev/juice094/resume/resume-template.tex`
+- PDF：`C:/Users/22414/dev/juice094/resume/output/*.pdf`（由 `python resume/build.py --all --pdf` 生成）
+- 内容模块：`C:/Users/22414/dev/juice094/resume/data/modules/*.yaml`（项目一文件，含 `_meta.provenance` 来源标注）
+- 拼装模板：`C:/Users/22414/dev/juice094/resume/templates/resume.typ.j2`（Typst）与 `resume.md.j2`（Markdown）
+- 拼装配置：`C:/Users/22414/dev/juice094/resume/configs/*.yaml`（声明启用模块与定向覆盖）
 
 如果用户指定了具体路径，按用户路径执行。
 
@@ -63,14 +64,13 @@ pdftotext input.pdf -
 - 是否有不应该出现的 LaTeX 命令或转义字符（如 `\#`、`\&`）
 - 是否有分页符导致内容断裂
 
-### 4. LaTeX 模板检查
+### 4. Typst 模板检查
 
-读取 `resume-template.tex`，检查：
-- 是否加载 `ctex` 或 `xeCJK`
-- 是否定义了 `\tightlist`
-- 是否配置了合适的页边距（建议 1.2–1.5 cm）
-- 是否设置了中文字体
-- 是否有 `longtable` 相关潜在问题（中文简历建议避免 Markdown 表格，改用列表）
+读取 `resume/templates/resume.typ.j2`，检查：
+- 字体栈是否含中文字体（Noto Serif SC / SimSun / Microsoft YaHei）
+- 页边距是否合适（当前 a4，上下 1.2/1.0cm）
+- 私有仓条目是否走「私有仓库（团队协作项目）」分支而非输出链接
+- bullet 是否经 `filter_by_tags` / `limit` 过滤器（定向配置依赖）
 
 ### 5. Markdown 源文件检查
 

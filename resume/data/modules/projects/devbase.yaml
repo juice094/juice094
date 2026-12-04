@@ -1,0 +1,19 @@
+# 模块：项目·devbase — A 级（已收尾）
+_meta:
+  provenance: ai-assembled-human-verified
+  updated: 2026-12-04
+  source: data/master-internal.md §1.4（commits/version = API 实测；13 crate = 本机 cargo metadata 实测）
+
+project:
+  name: devbase
+  repo: "https://github.com/juice094/devbase"
+  period: 2026.04 — 2026.06
+  metrics: "489 commits · v0.20.1 · 13 workspace crate"
+  description: 把代码和笔记编译成 AI 能理解的上下文
+  bullets:
+    - text: 通过 MCP 协议（stdio）暴露工具集，覆盖代码符号检索、Git 分析、笔记搜索、YAML 工作流执行。
+      tags: [agent, mcp, tools, engineering]
+    - text: 零云端依赖语义检索：Tantivy 全文/符号索引 + SQLite BLOB 存 embedding + 手写 cosine_similarity UDF。
+      tags: [agent, storage, retrieval, engineering]
+    - text: YAML DAG 工作流引擎：支持 Skill、子工作流、并行、条件判断、循环 5 种步骤类型。
+      tags: [agent, engineering]

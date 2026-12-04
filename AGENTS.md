@@ -29,9 +29,22 @@
 
 无法从 API 获取的数字（crate 数、LOC、测试数）**不写手写值**；要么删除，要么标注「需仓库内实测」。
 
-账户级聚合数据由 `scripts/aggregate_stats.py` 手动生成到 `profile/stats.json`，只读元数据与语言字节，不下载任何代码内容。该文件当前仅作为 `resume/METRICS-AUDIT.md` 的数据基准，README 不引用。
+账户级聚合数据由 `scripts/aggregate_stats.py` 手动生成到 `profile/stats.json`，只读元数据与语言字节，不下载任何代码内容。该文件作为简历数字口径的背景基准，README 不引用。
 
-历史审计记录见 `resume/METRICS-AUDIT.md`，会话报告见 `docs/SESSION-REPORT-2026-10-20.md`。
+历史审计（METRICS-AUDIT）已于 2026-12-04 完成使命并退役：已决项口径落入 `resume/data/modules/` 各模块，未决项与证据等级台账转入内部文档（未入库，见「内容板块来源」节）。会话报告见 `docs/SESSION-REPORT-2026-10-20.md`。
+
+### 内容板块来源（AI 生成 vs 个人手写）
+
+| 板块 | 来源 | 说明 |
+|---|---|---|
+| `notes/` | **个人手写** | 学习笔记、面经、八股，宿主本人产出 |
+| `projects/`、`research/` | 手写 + AI 辅助 | 架构文档与论文草稿，事实由宿负责 |
+| `resume/data/modules/` | **AI 组装、事实经核验** | 每模块 `_meta.provenance` 逐文件标注（handwritten / ai-assisted / ai-assembled-human-verified） |
+| `resume/keyword-arsenal.md` | 混合 | 写作弹药库；其中数字如与模块冲突，以模块为准 |
+| `README.md`、本文件 | 混合 | 结构性文字 AI 起草、宿裁定 |
+| 内部台账（**未入库**） | AI 维护 | 简历数字的证据等级与未决项台账、周报蒸馏素材库，存于本地 `resume/` 下并已 gitignore（本仓 public 且有 auto-push，禁止入库） |
+
+原则：对外数字的权威性顺序 = 模块（经核验）> 弹药库 > 历史文档；AI 组装内容必须有可回溯的事实来源，禁止无源数字。
 
 ---
 
@@ -43,7 +56,7 @@
 
 - `README.md`：GitHub 主页入口，按维护状态列出项目并提供可运行产物的下载入口。
 - `projects/`：三个主力项目（Clarity、devbase、syncthing-rust）的架构说明文档。
-- `resume/`：多版本 Markdown 简历、LaTeX / Typst 模板、生成脚本与 PDF 输出。
+- `resume/`：模块化简历——可插拔内容模块 + 拼装配置 + Jinja2/Typst 模板，一键构建 PDF。
 - `notes/`：学习笔记库，包括项目学习路线、项目面试攻略、通用技术笔记、面经分享。
 - `research/`：RAG 输出结构实证研究草稿。
 - `scripts/` 与 `.claude/scripts/`：Windows 定时自动 push 脚本。
@@ -75,10 +88,12 @@ juice094/
 │   ├── devbase.md
 │   └── syncthing-rust.md
 ├── resume/
-│   ├── *.md                      # 简历源文件（zh / en / 定向版）
-│   ├── *.pdf
-│   ├── *.tex / templates/        # LaTeX + Typst 模板
-│   └── build-resume.ps1          # 本地 Pandoc 构建脚本
+│   ├── build.py                  # 拼装器：模块 → 定向简历
+│   ├── data/modules/             # 可插拔内容模块（项目一文件，含 _meta.provenance）
+│   ├── configs/                  # 拼装配置（启用模块、项目顺序、定向覆盖）
+│   ├── templates/                # Jinja2 模板（resume.typ.j2 / resume.md.j2）
+│   ├── keyword-arsenal.md        # 关键词弹药库（写作参考，数字以模块为准）
+│   └── output/                   # 生成产物（gitignore，可一键重建）
 ├── notes/                          # 学习笔记库
 │   ├── README.md                   # 笔记库总索引
 │   ├── 学习路线图/
@@ -96,66 +111,44 @@ juice094/
 
 ## 技术栈与运行时
 
-- **内容类型**：纯 Markdown 文档 + LaTeX / Typst 模板 + PowerShell / Batch 脚本。
+- **内容类型**：纯 Markdown 文档 + YAML 内容模块 + Jinja2 / Typst 模板 + PowerShell / Batch 脚本。
 - **无应用代码**：本仓库不含 `Cargo.toml`、`package.json`、`pyproject.toml` 等应用级配置；`.gitignore` 仅处理文档产物。
 - **主要语言**：简体中文；简历/面试资料以中文为主。
 - **Obsidian**：`.obsidian/` 为本地 Obsidian 工作区配置，已加入 `.gitignore`，不应提交。
-- **第三方模板**：`resume/templates/` 包含 `billryan-resume`（MIT）与 `liweitianux-resume`，仅作备用参考。当前主模板仍是根目录下的 `resume/resume-template.tex`。
+- **简历模板**：`resume/templates/` 只保留现役 Jinja2 拼装模板（`resume.typ.j2` / `resume.md.j2`）；第三方 LaTeX 模板（billryan / liweitianux）与 typst-damo 实验稿已于 2026-12-04 退役入回收站，需要时从上游或 git 历史取回。
 
 ---
 
 ## 构建、生成与自动化命令
 
-### 简历构建现状（两条链并存，尚未收敛）
+### 简历构建（单链：模块化拼装，2026-12-04 起）
 
-| 链路 | 入口 | 数据源 | 输出 | 状态 |
-|---|---|---|---|---|
-| **A. 文档化主链** | `resume/build-resume.ps1`（本地）/ `.github/workflows/build.yml`（CI） | `zh-keda-ai-agent.md`、`zh.md`、`en.md`（手写 Markdown） | `resume/*.pdf` | Active，本文件与 CI 均依赖 |
-| **B. 实验性脚手架** | `python resume/build.py --all` | `resume/data/resume.yaml` + `configs/*.yaml` + `templates/*.j2` | `resume/output/*.{md,typ,pdf}`（已 gitignore） | 内容未追平手写版，未接入 CI |
+旧手写链（`zh.md` / `en.md` / 定向 md + Pandoc/LaTeX）已于 2026-12-04 退役入回收站（git 历史可追溯），独有内容（student-era 课程集、ML 技能行）已回填模块。当前唯一链路：
 
-**两条链内容不等价**：B 的产出比 A 少整节（技能表格、研究经历、部分项目 bullet）。在完成回填并验证等价之前，**不要删除任一条，也不要让 B 接管 CI**。
-
-### 本地构建简历 PDF
-
-主入口脚本：
-
-```powershell
-.\resume\build-resume.ps1
+```
+data/modules/*.yaml（内容真源，项目一文件）
+  → configs/<target>.yaml（拼装配置：启用模块 + 项目顺序 + 定向覆盖）
+  → build.py + templates/*.j2（拼装渲染）
+  → output/*.{md,typ,pdf}
 ```
 
-该脚本使用 `resume/zh-keda-ai-agent.md` + `resume/resume-template.tex`，通过 Pandoc + XeLaTeX 生成 `resume/zh-keda-ai-agent.pdf`。
-
-通用命令示例：
+本地构建：
 
 ```bash
-# GitHub Actions 中的默认构建
-pandoc resume/zh.md -o resume/zh.pdf --pdf-engine=xelatex \
-  -V mainfont="Noto Serif CJK SC" \
-  -V geometry:margin=1in \
-  -V fontsize=11pt
-
-# 使用自定义 LaTeX 模板
-pandoc resume/zh-keda-ai-agent.md -o resume/zh-keda-ai-agent.pdf \
-  --template=resume/resume-template.tex \
-  --pdf-engine=xelatex \
-  -V CJKmainfont="SimSun"
+python resume/build.py --all --md --pdf   # 全部配置
+python resume/build.py --config general   # 单配置（默认只出 .typ，--md/--pdf 可选）
 ```
 
-依赖：
+依赖：Python 3 + `pyyaml` + `jinja2`；PDF 需 [Typst](https://typst.app/) CLI。
 
-- [Pandoc](https://pandoc.org/)
-- TeX Live（`xelatex`）
-- `ctex` 宏包及中文字体（如 SimSun / Noto Serif CJK SC）
+新增定向简历 = 在 `configs/` 加一个 yaml（声明模块子集、project_order、emphasis_tags、custom_summary），**不再手写整份简历**。新增项目/经历 = 在 `data/modules/` 加一个模块文件并在配置中登记。
 
 ### CI 自动构建
 
 `.github/workflows/build.yml`：
 
-- 触发条件：`push` 改动 `resume/zh.md` 或 `resume/en.md`，或手动触发 `workflow_dispatch`。
-- Runner：`ubuntu-latest`。
-- 安装 `pandoc`、`texlive-xetex`、`texlive-latex-recommended`、`texlive-latex-extra`。
-- 构建 `resume/zh.pdf` 与 `resume/en.pdf`。
-- 以 `github-actions[bot]` 身份自动 commit / push 生成的 PDF。
+- 触发条件：`push` 改动 `resume/data|configs|templates|build.py`，或手动触发。
+- 步骤：setup-python → 装 pyyaml/jinja2 → setup-typst → `python resume/build.py --all --md --pdf` → 上传 `resume/output/*.pdf` 为 workflow artifact（不再自动 commit PDF 回仓库）。
 
 ### 定时同步脚本
 
@@ -178,7 +171,7 @@ pandoc resume/zh-keda-ai-agent.md -o resume/zh-keda-ai-agent.pdf \
 - 使用 **STAR 法则**（Situation-Task-Action-Result）描述项目经历。
 - 强调**量化指标**：crate 数量、测试数量、性能数据、二进制大小、准确率等。
 - **真实性第一**：禁止编造数据、项目、公司或证书。
-- 定向简历命名：`resume/resume-<公司>-<岗位>.md`。
+- 定向简历 = 新增 `resume/configs/<公司或岗位>.yaml` 拼装配置，不再手写整份 `.md`。
 - 保持 ATS 友好：单栏、标准标题、常见字体、避免复杂表格承载关键信息。
 
 ### 项目文档风格
@@ -199,8 +192,8 @@ pandoc resume/zh-keda-ai-agent.md -o resume/zh-keda-ai-agent.pdf \
 - **简历质量检查**：由 `.agents/skills/resume-reviewer/SKILL.md` 定义，流程包括：
   - PDF 可视化检查（`pdftoppm` 转 PNG）。
   - PDF 文本完整性检查（`pdftotext`）。
-  - LaTeX 模板检查（ctex、中文字体、页边距、`\tightlist`）。
-  - Markdown 源文件检查（标题、表格、占位符）。
+  - Typst 模板检查（中文字体栈、页边距、私有仓分支、过滤器接线）。
+  - 内容模块检查（`_meta.provenance` 标注、数字与内部台账一致、无占位符）。
 - **面试内容质量**：由 `.agents/skills/interview-simulator/SKILL.md` 定义；每次追问只包含 1 个问题，禁止复合提问。
 
 ---
@@ -224,7 +217,7 @@ pandoc resume/zh-keda-ai-agent.md -o resume/zh-keda-ai-agent.pdf \
 | 技能 | 文件 | 用途 |
 |------|------|------|
 | `resume-craft` | `.agents/skills/resume-craft/SKILL.md` | 根据目标 JD 优化简历：关键词匹配、STAR 改写、ATS 检查。 |
-| `resume-reviewer` | `.agents/skills/resume-reviewer/SKILL.md` | 检查 PDF / Markdown / LaTeX 简历的排版与内容质量。 |
+| `resume-reviewer` | `.agents/skills/resume-reviewer/SKILL.md` | 检查 PDF / 内容模块 / Typst 模板的排版与内容质量。 |
 | `interview-simulator` | `.agents/skills/interview-simulator/SKILL.md` | 模拟面试官追问训练，覆盖行为、技术、案例面试。 |
 
 ---
@@ -233,7 +226,7 @@ pandoc resume/zh-keda-ai-agent.md -o resume/zh-keda-ai-agent.pdf \
 
 | 任务 | 命令 / 操作 |
 |------|-------------|
-| 生成简历 PDF | `.\resume\build-resume.ps1` 或手动 `pandoc ...` |
+| 生成简历 PDF | `python resume/build.py --all --md --pdf` |
 | 注册定时 push | 管理员 PowerShell 中执行 `.\scripts\schedule-push.ps1` |
 | 手动触发简历 CI | GitHub Actions → *Build Resume PDF* → *Run workflow* |
 | 更新项目架构说明 | 编辑 `projects/<project>.md`，保持与 `README.md` 数据一致 |

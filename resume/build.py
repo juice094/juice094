@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """
-简历构建脚本
+简历拼装器
 
 用法：
     python resume/build.py --config general
-    python resume/build.py --config damo
-    python resume/build.py --all
+    python resume/build.py --config damo --pdf
+    python resume/build.py --all --md --pdf
 
 说明：
-    读取 resume/data/resume.yaml 作为单一数据源，
-    根据 resume/configs/<config>.yaml 的定向配置，
-    使用 Jinja2 模板渲染生成定向简历 Markdown。
+    内容真源为 resume/data/modules/ 下的可插拔模块（每文件一节，项目一文件）；
+    resume/configs/<config>.yaml 声明启用哪些模块、项目顺序与定向覆盖；
+    本脚本按配置拼装上下文，用 Jinja2 模板渲染生成定向简历。
+    数字口径纪律见 data/master-internal.md（阴版台账，未入库）。
 """
 
 import argparse
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -24,6 +24,7 @@ from jinja2 import Environment, FileSystemLoader
 
 ROOT = Path(__file__).parent.resolve()
 DATA_DIR = ROOT / "data"
+MODULES_DIR = DATA_DIR / "modules"
 CONFIG_DIR = ROOT / "configs"
 TEMPLATE_DIR = ROOT / "templates"
 OUTPUT_DIR = ROOT / "output"
@@ -66,82 +67,63 @@ def clean_markdown(text: str) -> str:
     return text.strip() + "\n"
 
 
-def render_resume(config_name: str) -> Path:
-    """渲染指定配置的简历 Markdown。"""
-    data = load_yaml(DATA_DIR / "resume.yaml")
+def build_context(config_name: str) -> dict:
+    """按配置拼装模块，返回模板上下文。"""
     config = load_yaml(CONFIG_DIR / f"{config_name}.yaml")
 
-    env = Environment(loader=FileSystemLoader(TEMPLATE_DIR))
-    env.filters["filter_by_tags"] = filter_by_tags
-    env.filters["limit"] = limit
+    module_names = config.get("modules")
+    if module_names is None:
+        # 默认启用全部模块（projects/ 子目录按文件名排序）
+        module_names = sorted(
+            p.relative_to(MODULES_DIR).with_suffix("").as_posix()
+            for p in MODULES_DIR.rglob("*.yaml")
+        )
 
-    template = env.get_template("resume.md.j2")
+    context = {"projects": []}
+    for name in module_names:
+        path = MODULES_DIR / f"{name}.yaml"
+        if not path.exists():
+            raise FileNotFoundError(f"模块不存在: {path}")
+        module = load_yaml(path)
+        module.pop("_meta", None)
+        for key, value in module.items():
+            if key == "project":
+                context["projects"].append(value)
+            else:
+                context[key] = value
 
-    # 合并数据和配置作为模板上下文
-    context = {**data, **config}
+    context.update(config)
 
     # 处理 skills：如果配置指定了 categories，则筛选
     skill_categories = config.get("skill_categories", "all")
     if skill_categories != "all":
         context["skills"] = [
-            s for s in data["skills"] if s["category"] in skill_categories
+            s for s in context["skills"] if s["category"] in skill_categories
         ]
 
-    # 处理项目顺序
-    project_order = config.get("project_order", [p["name"] for p in data["projects"]])
-    context["project_order"] = project_order
-
-    markdown = template.render(context)
-    markdown = clean_markdown(markdown)
-
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    output_md = OUTPUT_DIR / f"{config_name}.md"
-    with open(output_md, "w", encoding="utf-8") as f:
-        f.write(markdown)
-
-    print(f"Generated: {output_md}")
-    return output_md
+    context["project_order"] = config.get(
+        "project_order", [p["name"] for p in context["projects"]]
+    )
+    return context
 
 
-def build_all():
-    """构建所有配置。"""
-    for config_file in sorted(CONFIG_DIR.glob("*.yaml")):
-        config_name = config_file.stem
-        render_resume(config_name)
-
-
-def render_typst(config_name: str) -> Path:
-    """渲染指定配置的 Typst 源文件。"""
-    data = load_yaml(DATA_DIR / "resume.yaml")
-    config = load_yaml(CONFIG_DIR / f"{config_name}.yaml")
+def render(config_name: str, template_name: str, out_suffix: str) -> Path:
+    """渲染指定配置的简历文件。"""
+    context = build_context(config_name)
 
     env = Environment(loader=FileSystemLoader(TEMPLATE_DIR))
     env.filters["filter_by_tags"] = filter_by_tags
     env.filters["limit"] = limit
 
-    template = env.get_template("resume.typ.j2")
-
-    context = {**data, **config}
-
-    skill_categories = config.get("skill_categories", "all")
-    if skill_categories != "all":
-        context["skills"] = [
-            s for s in data["skills"] if s["category"] in skill_categories
-        ]
-
-    project_order = config.get("project_order", [p["name"] for p in data["projects"]])
-    context["project_order"] = project_order
-
-    typst_src = template.render(context)
-    typst_src = clean_markdown(typst_src)
+    rendered = clean_markdown(env.get_template(template_name).render(context))
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    output_typ = OUTPUT_DIR / f"{config_name}.typ"
-    with open(output_typ, "w", encoding="utf-8") as f:
-        f.write(typst_src)
+    out_path = OUTPUT_DIR / f"{config_name}.{out_suffix}"
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(rendered)
 
-    print(f"Generated: {output_typ}")
-    return output_typ
+    print(f"Generated: {out_path}")
+    return out_path
 
 
 def build_pdf(config_name: str, typ_path: Path) -> Path:
@@ -153,8 +135,16 @@ def build_pdf(config_name: str, typ_path: Path) -> Path:
     return pdf_path
 
 
+def build_one(config_name: str, with_md: bool, with_pdf: bool):
+    typ = render(config_name, "resume.typ.j2", "typ")
+    if with_md:
+        render(config_name, "resume.md.j2", "md")
+    if with_pdf:
+        build_pdf(config_name, typ)
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Build resumes from YAML data")
+    parser = argparse.ArgumentParser(description="Build resumes from pluggable modules")
     parser.add_argument("--config", help="Config name, e.g. general or damo")
     parser.add_argument("--all", action="store_true", help="Build all configs")
     parser.add_argument("--pdf", action="store_true", help="Also compile PDF via typst")
@@ -163,18 +153,9 @@ def main():
 
     if args.all:
         for config_file in sorted(CONFIG_DIR.glob("*.yaml")):
-            config_name = config_file.stem
-            typ = render_typst(config_name)
-            if args.md:
-                render_resume(config_name)
-            if args.pdf:
-                build_pdf(config_name, typ)
+            build_one(config_file.stem, args.md, args.pdf)
     elif args.config:
-        typ = render_typst(args.config)
-        if args.md:
-            render_resume(args.config)
-        if args.pdf:
-            build_pdf(args.config, typ)
+        build_one(args.config, args.md, args.pdf)
     else:
         parser.print_help()
         sys.exit(1)

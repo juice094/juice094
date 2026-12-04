@@ -1,0 +1,21 @@
+# 模块：项目·Clarity — A 级（已归档）
+_meta:
+  provenance: ai-assembled-human-verified
+  updated: 2026-12-04
+  source: data/master-internal.md §1.2（commits/version/归档 = GitHub API 实测）
+
+project:
+  name: Clarity
+  repo: "https://github.com/juice094/clarity"
+  period: 2026.04 — 2026.08
+  metrics: "1,026 commits · v0.3.3 · 已归档 · 零 panic"
+  description: 让 AI 助手跨设备保持一致人格的本地 Agent 系统
+  bullets:
+    - text: 本地优先的 AI Agent 运行时：ReAct + Plan 双模式执行，步骤遗漏率从约 40% 降到接近零。
+      tags: [agent, planning]
+    - text: MCP 工具协议三传输实现（stdio / SSE / WebSocket），LLM 可调本地文件、搜索、shell 等能力。
+      tags: [agent, mcp, tools]
+    - text: SQLite 单文件混合记忆检索：手写向量相似度 UDF + BM25 关键词检索，零外部向量数据库依赖。
+      tags: [agent, storage, retrieval]
+    - text: 桌面 GUI（egui）、终端 UI（ratatui）、后台服务、移动端 FFI（UniFFI）共享同一 Agent 内核。
+      tags: [agent, ui, engineering]

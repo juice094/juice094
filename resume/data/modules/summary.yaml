@@ -1,0 +1,12 @@
+# 模块：个人简介（默认版；定向版用 configs 的 custom_summary 覆盖）
+_meta:
+  provenance: ai-assembled-human-verified
+  updated: 2026-12-04
+  source: data/master-internal.md §1
+
+summary: |
+  Rust + Java 双栈。独立用 Rust 从零构建三个系统级项目：跨设备保持一致的本地 AI Agent、
+  无需云盘的 P2P 文件同步工具、把代码和笔记编译成 AI 可理解上下文的开发者知识库；
+  在企业级团队协作平台（OA）中主导审批流转、权限治理、邮件三条主线交付，
+  覆盖 Spring Boot 后端、Vue 前端、容器化部署与桌面端出包。
+  工程上追求零警告、零 panic、可复跑的测试基线。

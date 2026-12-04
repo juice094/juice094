@@ -4,7 +4,7 @@
 
 [![GitHub](https://img.shields.io/badge/GitHub-juice094-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/juice094)
 [![Email](https://img.shields.io/badge/Email-humiao2007%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:humiao2007@gmail.com)
-[![Résumé](https://img.shields.io/badge/Résumé-English%20%7C%20Markdown-2ea44f?style=for-the-badge&logo=markdown&logoColor=white)](./resume/en.md)
+[![Résumé](https://img.shields.io/badge/R%C3%A9sum%C3%A9-modular%20build-2ea44f?style=for-the-badge&logo=markdown&logoColor=white)](./resume/README.md)
 
 </div>
 
@@ -14,7 +14,7 @@
   <a href="./projects/README.md">项目架构</a> ·
   <a href="./notes/README.md">技术笔记</a> ·
   <a href="./research/README.md">研究草稿</a> ·
-  <a href="./resume/en.md">简历</a>
+  <a href="./resume/README.md">简历</a>
 </p>
 
 ## 项目
