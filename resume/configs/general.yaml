@@ -4,7 +4,7 @@ target:
   intent: AI Agent 开发 / 后端系统开发 / 智能体平台研发
 
 # 项目展示顺序
-project_order: [Clarity, syncthing-rust, devbase]
+project_order: [企业级团队协作平台（OA）, Clarity, syncthing-rust, devbase]
 
 # 是否显示研究经历
 show_research: true

@@ -82,7 +82,7 @@
 
 #set text(size: 9.5pt)
 
-我主要用 *Rust* 写系统级软件，也常用 *Python* 做数据分析、测试脚本和实验验证。
+主力 *Rust* 与 *Java*：Rust 写系统级软件，Java / Spring 做企业级后端；常用 *Python* 做数据分析、测试脚本和实验验证。
 
 在项目中实际用过这些技术：
 {% for cat in skills %}
@@ -98,7 +98,11 @@
 {%- set proj = projects | selectattr('name', 'equalto', proj_name) | first %}
 {%- set filtered_bullets = proj.bullets | filter_by_tags(emphasis_tags | default([])) | limit(max_bullets_per_project | default(10)) %}
 // {{ proj.name }}
+{% if proj.repo == "private" %}
+#dated-item("{{ proj.period }}", [{{ proj.name }} — {{ proj.description }}], subtitle: [{{ proj.metrics }} · 私有仓库（团队协作项目）])
+{% else %}
 #dated-item("{{ proj.period }}", [{{ proj.name }} — {{ proj.description }}], subtitle: [{{ proj.metrics }} · #link("{{ proj.repo }}")[{{ proj.repo | replace('https://', '') }}]])
+{% endif %}
 #v(0.08em)
 #bullet-list((
   {% for bullet in filtered_bullets %}
@@ -110,6 +114,17 @@
 
 {% endfor %}
 
+{% if practice %}
+// --- 工程实践 ---
+#section-title[工程实践]
+
+#set text(size: 9.5pt)
+
+{% for item in practice %}
+- {{ item.text }}
+{%- endfor %}
+{% endif %}
+
 {% if show_research %}
 // --- 研究经历 ---
 #section-title[研究经历]
@@ -117,7 +132,11 @@
 #set text(size: 9.5pt)
 
 {% for r in research %}
+{% if r.repo == "private" %}
+#dated-item("{{ r.period }}", [{{ r.title }}])
+{% else %}
 #dated-item("{{ r.period }}", [{{ r.title }}], subtitle: [#link("{{ r.repo }}")[{{ r.repo | replace('https://', '') }}]])
+{% endif %}
 #v(0.08em)
 {{ r.description }}
 {% endfor %}

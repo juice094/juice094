@@ -1,5 +1,7 @@
-# 简历单一数据源
+# 简历单一数据源（阳版·对外提交版）
 # 修改此处后，运行 python resume/build.py 可重新生成所有定向简历
+# 口径纪律：本文件每个数字必须在 data/master-internal.md（阴版台账，未入库）有证据等级行；
+# 数字只许三源——GitHub API / 仓库内实测（记日期+HEAD）/ 宿主肉眼验收。禁止无证据「至今」。
 
 profile:
   name: 周景潇
@@ -24,12 +26,16 @@ education:
   courses: 数据结构与算法、操作系统、计算机网络、数据库原理、分布式系统、机器学习
 
 summary: |
-  独立用 Rust 从零构建过三个系统级项目：一个跨设备保持一致的本地 AI Agent、
-  一个无需云盘的 P2P 文件同步工具、一个把代码和笔记编译成 AI 可理解上下文的开发者知识库。
-  熟悉异步服务、嵌入式存储、网络协议和跨平台 UI，工程上追求零警告、零 panic、可单二进制分发。
+  Rust + Java 双栈。独立用 Rust 从零构建三个系统级项目：跨设备保持一致的本地 AI Agent、
+  无需云盘的 P2P 文件同步工具、把代码和笔记编译成 AI 可理解上下文的开发者知识库；
+  在企业级团队协作平台（OA）中主导审批流转、权限治理、邮件三条主线交付，
+  覆盖 Spring Boot 后端、Vue 前端、容器化部署与桌面端出包。
+  工程上追求零警告、零 panic、可复跑的测试基线。
 
 skills:
-  - category: 异步与网络
+  - category: 企业后端（Java）
+    items: [Spring Boot, Spring AI, MyBatis-Plus, MySQL, Redis, Flyway, Docker Compose, JUnit 5 / Mockito]
+  - category: 异步与网络（Rust）
     items: [Tokio, Axum, Tower, reqwest, WebSocket, rustls]
   - category: 存储与检索
     items: [SQLite, rusqlite, Tantivy, BM25, embedding 向量搜索]
@@ -38,17 +44,36 @@ skills:
   - category: 分布式与 P2P
     items: [BEP 协议, STUN, UPnP, Relay, NAT 穿透]
   - category: 跨平台 UI
-    items: [egui, ratatui, UniFFI]
+    items: [egui, ratatui, UniFFI, Tauri, WebView2]
   - category: 安全
     items: [ChaCha20-Poly1305, TLS 1.3, 自签名设备证书]
   - category: 工程化
-    items: [Cargo Workspace, GitHub Actions, Clippy, tracing, criterion]
+    items: [Cargo Workspace, Maven, GitHub Actions, Clippy, tracing, criterion]
 
 projects:
+  - name: 企业级团队协作平台（OA）
+    repo: "private"
+    period: 2026.11 — 至今
+    metrics: "Java / Spring Boot / Vue / MySQL / Redis / Docker · 团队协作项目 · 四模块 131 条回归全绿（2026-12 实测）"
+    description: 审批流转 · 权限治理 · 组织通信一体化的办公自动化系统
+    bullets:
+      - text: 审批流转状态机（提交 → 守卫校验 → 落库单号 → 审计同事务），补齐重复提交、越权、自审三类守卫。
+        tags: [backend, workflow, engineering]
+      - text: 权限四层治理：团队域端点权限注解与归属守卫补齐，覆盖数据权限与运行态校验。
+        tags: [backend, security]
+      - text: 邮件模块一期发信闭环：五阶段推进，幂等双保险 + 补偿任务。
+        tags: [backend]
+      - text: 对合入的零测试模块补测 21 条并做变异验证防「假绿」；四模块 131 条回归全绿（2026-12 实测）。
+        tags: [testing, engineering]
+      - text: 合并收口：单次合并 136 文件 +13,203/−737 行，冲突处置后 CLEAN 合入主干。
+        tags: [engineering, collaboration]
+      - text: 交付面：Docker Compose 编排业务 + 中间件 + 前端（静态校验通过），产出零构建依赖容器化部署包与 Tauri 桌面端安装包。
+        tags: [devops, desktop, engineering]
+
   - name: Clarity
     repo: "https://github.com/juice094/clarity"
-    period: 2026.04 — 至今
-    metrics: "1,026 commits · v0.3.3 · 零 panic"
+    period: 2026.04 — 2026.08
+    metrics: "1,026 commits · v0.3.3 · 已归档 · 零 panic"
     description: 让 AI 助手跨设备保持一致人格的本地 Agent 系统
     bullets:
       - text: 本地优先的 AI Agent 运行时：ReAct + Plan 双模式执行，步骤遗漏率从约 40% 降到接近零。
@@ -62,8 +87,8 @@ projects:
 
   - name: syncthing-rust
     repo: "https://github.com/juice094/syncthing-rust"
-    period: 2026.04 — 至今
-    metrics: "8 library crate + 5 命令二进制 · 59K LOC · ~12 MB 单二进制"
+    period: 2026.04 — 2026.11
+    metrics: "13 workspace crate（8 库 + 5 二进制）· v3.0.5 · 9 star · Windows 单二进制 ~16 MB"
     description: 无需云盘的 P2P 文件同步工具
     bullets:
       - text: 从零实现 Syncthing BEP 协议，protobuf 编解码，wire_compat 集成测试验证与 Go 版线路兼容。
@@ -72,25 +97,38 @@ projects:
         tags: [p2p, network, nat]
       - text: 块级文件同步 + Windows 句柄冲突退避 + 三路文本合并 + Simple/Staggered 版本归档。
         tags: [p2p, storage, distributed, engineering]
+      - text: 统一四入口路径归一化，修复 Windows 引号路径导致的扫描失败；加载期自愈回写存量配置，清零依赖安全告警。
+        tags: [p2p, engineering]
 
   - name: devbase
     repo: "https://github.com/juice094/devbase"
-    period: 2026.01 — 至今
-    metrics: "489 commits · v0.20.1 · 71 MCP 工具"
+    period: 2026.04 — 2026.06
+    metrics: "489 commits · v0.20.1 · 13 workspace crate"
     description: 把代码和笔记编译成 AI 能理解的上下文
     bullets:
-      - text: 通过 MCP 协议暴露 71 个 stdio 工具，覆盖代码符号检索、Git 分析、笔记搜索、YAML 工作流执行。
+      - text: 通过 MCP 协议（stdio）暴露工具集，覆盖代码符号检索、Git 分析、笔记搜索、YAML 工作流执行。
         tags: [agent, mcp, tools, engineering]
       - text: 零云端依赖语义检索：Tantivy 全文/符号索引 + SQLite BLOB 存 embedding + 手写 cosine_similarity UDF。
         tags: [agent, storage, retrieval, engineering]
       - text: YAML DAG 工作流引擎：支持 Skill、子工作流、并行、条件判断、循环 5 种步骤类型。
         tags: [agent, engineering]
 
+# 工程实践：B 级素材压缩区（每条一行，不单列项目；口径见阴版台账 §1.6）
+practice:
+  - text: AI 编程助手桥接网关：工具发现惰性化改造 + 命令执行分级许可框架；网关侧 473 条测试全绿（2026-12 实测）。
+  - text: Spring AI 对话记忆体系源码级修复：定位压缩区间重复计算等三处缺陷，补测试至 9 条全绿并做变异验证。
+  - text: Tauri / WebView2 薄壳双端实践：桌面壳令牌自举、托盘常驻、单实例（体积远小于官方 Electron 壳）；Android 壳白屏双根因修复，模拟器全链实证。
+  - text: 本地代码补全模型调优：自建模型变体烘焙停止序列，根治内联补全的重复闭括号与多行幻觉续写。
+
 research:
   - title: 检索增强生成中输出结构的实证研究
     repo: "private"
-    period: 2026.03 — 至今
-    description: 围绕 RAG 系统中“输出格式如何影响内容质量”设计受控实验：40 个实验条件、3000+ 样本、跨 4 种模型架构验证。论文撰写中。
+    period: 2026.07 — 2026.11
+    description: 围绕 RAG 系统中“输出格式如何影响内容质量”设计受控实验：40 个实验条件、3000+ 样本、跨 4 种模型架构验证。论文撰写中（未发表）。
+  - title: 垂直领域 RAG 智能问答系统（毕业设计）
+    repo: "private"
+    period: 2026.11 — 进行中
+    description: 选题与技术路线已定稿：数据集构建 → 混合检索 → 自适应检索 → 工具调用 → 系统评测五段链路；已完成硬件可行性实测与演示工程链路验证，目前处于实施阶段。
 
 awards:
   - AI 应用工程师（中级）— 工业和信息化部认证
@@ -98,7 +136,7 @@ awards:
 
 other:
   - 到岗时间：2026.07；可实习 3–6 个月，每周 5 天
-  - 公网可访问：Clarity Web 前端（Vercel）、syncthing-rust P2P 节点（日本 VPS）
+  - 公网可访问：syncthing-rust P2P 节点（日本 VPS）
 
 # 元数据：用于定向筛选
 available_tags:
@@ -116,3 +154,9 @@ available_tags:
   - ui
   - security
   - engineering
+  - backend
+  - workflow
+  - testing
+  - collaboration
+  - devops
+  - desktop

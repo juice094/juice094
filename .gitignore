@@ -18,3 +18,8 @@ resume/output/
 
 # Packed archives (do not commit zips)
 *.zip
+
+# 阴阳简历·阴面（内部真源，含未脱敏口径，永不入库——本仓为 public 且有 auto-push git add -A）
+resume/data/weekly-distill.md
+resume/data/master-internal.md
+resume/YINYANG-INTERNAL.md
