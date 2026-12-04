@@ -11,7 +11,7 @@
 ## 检查清单
 
 - [ ] 已在本地检查 Markdown 格式是否正确
-- [ ] 涉及简历修改时，已在本地成功运行 `python resume/build.py --all --md --pdf` 并确认 PDF 渲染正常
+- [ ] 涉及简历修改时，改动落在正确分区（正文=`resume/handwritten/`，AI 素材=`resume/agent/`），且数字符合根 AGENTS.md「数据可信性规则」
 - [ ] 修改笔记后，已同步更新了 `notes/README.md` 中的索引
 - [ ] 没有引入无关依赖，没有提交敏感信息（如 Token、私钥）
 

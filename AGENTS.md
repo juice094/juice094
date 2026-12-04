@@ -39,12 +39,12 @@
 |---|---|---|
 | `notes/` | **个人手写** | 学习笔记、面经、八股，宿主本人产出 |
 | `projects/`、`research/` | 手写 + AI 辅助 | 架构文档与论文草稿，事实由宿负责 |
-| `resume/data/modules/` | **AI 组装、事实经核验** | 每模块 `_meta.provenance` 逐文件标注（handwritten / ai-assisted / ai-assembled-human-verified） |
-| `resume/keyword-arsenal.md` | 混合 | 写作弹药库；其中数字如与模块冲突，以模块为准 |
+| `resume/handwritten/` | **个人手写** | 对外简历正文唯一真源；AI 不得改写，只能经 `agent/drafts/` 供宿采纳改写 |
+| `resume/agent/` | **AI 生成** | findings（技术架构发现）+ drafts（文案草稿），非对外正文 |
+| `resume/data/`（未入库） | AI 维护 | 证据等级台账、周报蒸馏素材库（gitignored，本仓 public 且有 auto-push，禁止入库） |
 | `README.md`、本文件 | 混合 | 结构性文字 AI 起草、宿裁定 |
-| 内部台账（**未入库**） | AI 维护 | 简历数字的证据等级与未决项台账、周报蒸馏素材库，存于本地 `resume/` 下并已 gitignore（本仓 public 且有 auto-push，禁止入库） |
 
-原则：对外数字的权威性顺序 = 模块（经核验）> 弹药库 > 历史文档；AI 组装内容必须有可回溯的事实来源，禁止无源数字。
+原则：对外简历正文只认 `resume/handwritten/`；AI 内容必须带 `_provenance_` 与数字来源等级；数字权威性顺序 = 手写区事实块（经核验）> agent/findings > 历史文档。
 
 ---
 
@@ -88,12 +88,10 @@ juice094/
 │   ├── devbase.md
 │   └── syncthing-rust.md
 ├── resume/
-│   ├── build.py                  # 拼装器：模块 → 定向简历
-│   ├── data/modules/             # 可插拔内容模块（项目一文件，含 _meta.provenance）
-│   ├── configs/                  # 拼装配置（启用模块、项目顺序、定向覆盖）
-│   ├── templates/                # Jinja2 模板（resume.typ.j2 / resume.md.j2）
-│   ├── keyword-arsenal.md        # 关键词弹药库（写作参考，数字以模块为准）
-│   └── output/                   # 生成产物（gitignore，可一键重建）
+│   ├── README.md                 # 双区治理说明
+│   ├── handwritten/              # 手写区：对外正文唯一真源（profile + 每项目一 md）
+│   ├── agent/                    # AI 辅助区：findings/（技术架构发现）+ drafts/（文案草稿）
+│   └── data/                     # 内部台账（gitignored，永不入库）
 ├── notes/                          # 学习笔记库
 │   ├── README.md                   # 笔记库总索引
 │   ├── 学习路线图/
@@ -121,34 +119,11 @@ juice094/
 
 ## 构建、生成与自动化命令
 
-### 简历构建（单链：模块化拼装，2026-12-04 起）
+### 简历工程（双区隔离，2026-12-04 定稿）
 
-旧手写链（`zh.md` / `en.md` / 定向 md + Pandoc/LaTeX）已于 2026-12-04 退役入回收站（git 历史可追溯），独有内容（student-era 课程集、ML 技能行）已回填模块。当前唯一链路：
+**无构建管线**——统一格式模板与 YAML 拼装链（build.py / configs / templates / CI 构建）已于 2026-12-04 退役入回收站：简历正文由宿在 `resume/handwritten/` 亲笔调控与编写，表达方式不设模板；AI 只在 `resume/agent/` 落发现（findings）与草稿（drafts）。PDF 需要时自行导出（pandoc / typst / Word 均可），仓内不维护渲染链。
 
-```
-data/modules/*.yaml（内容真源，项目一文件）
-  → configs/<target>.yaml（拼装配置：启用模块 + 项目顺序 + 定向覆盖）
-  → build.py + templates/*.j2（拼装渲染）
-  → output/*.{md,typ,pdf}
-```
-
-本地构建：
-
-```bash
-python resume/build.py --all --md --pdf   # 全部配置
-python resume/build.py --config general   # 单配置（默认只出 .typ，--md/--pdf 可选）
-```
-
-依赖：Python 3 + `pyyaml` + `jinja2`；PDF 需 [Typst](https://typst.app/) CLI。
-
-新增定向简历 = 在 `configs/` 加一个 yaml（声明模块子集、project_order、emphasis_tags、custom_summary），**不再手写整份简历**。新增项目/经历 = 在 `data/modules/` 加一个模块文件并在配置中登记。
-
-### CI 自动构建
-
-`.github/workflows/build.yml`：
-
-- 触发条件：`push` 改动 `resume/data|configs|templates|build.py`，或手动触发。
-- 步骤：setup-python → 装 pyyaml/jinja2 → setup-typst → `python resume/build.py --all --md --pdf` → 上传 `resume/output/*.pdf` 为 workflow artifact（不再自动 commit PDF 回仓库）。
+治理规则见 `resume/README.md`；核心三条：AI 不改写手写区正文；数字只取 API 可验或实测值；内部台账（`resume/data/`，gitignored）永不入库。
 
 ### 定时同步脚本
 
@@ -171,7 +146,7 @@ python resume/build.py --config general   # 单配置（默认只出 .typ，--md
 - 使用 **STAR 法则**（Situation-Task-Action-Result）描述项目经历。
 - 强调**量化指标**：crate 数量、测试数量、性能数据、二进制大小、准确率等。
 - **真实性第一**：禁止编造数据、项目、公司或证书。
-- 定向简历 = 新增 `resume/configs/<公司或岗位>.yaml` 拼装配置，不再手写整份 `.md`。
+- 定向简历 = 宿在 `resume/handwritten/` 基础上自行维护定向副本；AI 可按岗位出草稿到 `resume/agent/drafts/`。
 - 保持 ATS 友好：单栏、标准标题、常见字体、避免复杂表格承载关键信息。
 
 ### 项目文档风格
@@ -226,7 +201,7 @@ python resume/build.py --config general   # 单配置（默认只出 .typ，--md
 
 | 任务 | 命令 / 操作 |
 |------|-------------|
-| 生成简历 PDF | `python resume/build.py --all --md --pdf` |
+| 写简历 / 改简历 | 宿在 `resume/handwritten/` 亲笔编写；AI 素材看 `resume/agent/`（规则见 `resume/README.md`） |
 | 注册定时 push | 管理员 PowerShell 中执行 `.\scripts\schedule-push.ps1` |
 | 手动触发简历 CI | GitHub Actions → *Build Resume PDF* → *Run workflow* |
 | 更新项目架构说明 | 编辑 `projects/<project>.md`，保持与 `README.md` 数据一致 |
