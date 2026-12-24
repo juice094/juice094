@@ -26,19 +26,13 @@
 
 > 在维护项目的指标徽章由 shields.io 实时拉取 GitHub API 渲染；下载区固定为已核验版本。
 
-### [syncthing-rust](https://github.com/juice094/syncthing-rust) [![Stars](https://img.shields.io/github/stars/juice094/syncthing-rust?style=flat-square&label=stars&labelColor=555&color=181717)](https://github.com/juice094/syncthing-rust)
-[![Release](https://img.shields.io/github/v/release/juice094/syncthing-rust?style=flat-square&label=release&labelColor=555&color=2ea44f)](https://github.com/juice094/syncthing-rust/releases)
-[![Last Commit](https://img.shields.io/github/last-commit/juice094/syncthing-rust?style=flat-square&label=last%20commit&labelColor=555&color=181717)](https://github.com/juice094/syncthing-rust/commits)
-[![Commits](https://img.shields.io/github/commit-activity/t/juice094/syncthing-rust?style=flat-square&label=commits&labelColor=555&color=181717)](https://github.com/juice094/syncthing-rust/commits)
+### [syncthing-rust](https://github.com/juice094/syncthing-rust) [![Stars](https://img.shields.io/github/stars/juice094/syncthing-rust?style=flat-square&label=stars&labelColor=555&color=181717)](https://github.com/juice094/syncthing-rust)[![Release](https://img.shields.io/github/v/release/juice094/syncthing-rust?style=flat-square&label=release&labelColor=555&color=2ea44f)](https://github.com/juice094/syncthing-rust/releases)[![Last Commit](https://img.shields.io/github/last-commit/juice094/syncthing-rust?style=flat-square&label=last%20commit&labelColor=555&color=181717)](https://github.com/juice094/syncthing-rust/commits)[![Commits](https://img.shields.io/github/commit-activity/t/juice094/syncthing-rust?style=flat-square&label=commits&labelColor=555&color=181717)](https://github.com/juice094/syncthing-rust/commits)
 
 Syncthing BEP 协议的 Rust 实现，与官方 Go 守护进程线格式互通、可双向同步；零运行时依赖单静态二进制，带 TUI、REST API、系统托盘与 MCP Bridge。
 
 <sub>2026-12 持续维护依赖升级与跨平台 CI。</sub>
 
-### [webcode](https://github.com/juice094/webcode) [![Stars](https://img.shields.io/github/stars/juice094/webcode?style=flat-square&label=stars&labelColor=555&color=181717)](https://github.com/juice094/webcode)
-[![Release](https://img.shields.io/github/v/release/juice094/webcode?style=flat-square&label=release&labelColor=555&color=2ea44f)](https://github.com/juice094/webcode/releases)
-[![Last Commit](https://img.shields.io/github/last-commit/juice094/webcode?style=flat-square&label=last%20commit&labelColor=555&color=181717)](https://github.com/juice094/webcode/commits)
-[![Commits](https://img.shields.io/github/commit-activity/t/juice094/webcode?style=flat-square&label=commits&labelColor=555&color=181717)](https://github.com/juice094/webcode/commits)
+### [webcode](https://github.com/juice094/webcode) [![Stars](https://img.shields.io/github/stars/juice094/webcode?style=flat-square&label=stars&labelColor=555&color=181717)](https://github.com/juice094/webcode)[![Release](https://img.shields.io/github/v/release/juice094/webcode?style=flat-square&label=release&labelColor=555&color=2ea44f)](https://github.com/juice094/webcode/releases)[![Last Commit](https://img.shields.io/github/last-commit/juice094/webcode?style=flat-square&label=last%20commit&labelColor=555&color=181717)](https://github.com/juice094/webcode/commits)[![Commits](https://img.shields.io/github/commit-activity/t/juice094/webcode?style=flat-square&label=commits&labelColor=555&color=181717)](https://github.com/juice094/webcode/commits)
 
 连接网页 AI 与本地工作区的开源网关与浏览器扩展（基于 `three-water666/webcode` 重构维护）。支持 DSH 插件 bundle 安装、多标签工作区/角色会话、按令牌写锁、宿主能力抽象与分级工具审批。
 
