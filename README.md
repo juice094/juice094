@@ -1,7 +1,5 @@
 <div align="center">
 
-# juice094
-
 **Agent 运行时与插件化 · Java / Spring AI 应用 · 本地优先系统工具**
 
 2027 届本科 · 关注 Cordis 插件化、MCP 工具治理、上下文与 RAG 工程及可验证的交付
