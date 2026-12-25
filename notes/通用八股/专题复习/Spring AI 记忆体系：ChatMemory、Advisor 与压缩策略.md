@@ -299,7 +299,7 @@ logging:
 > [!danger] 「插进历史最前面」是个性能陷阱
 > 摘要一旦变化，从它之后的所有 token 前缀全部失效。缓存是**前缀匹配**，不是片段匹配。
 > 正确位置是**静态系统头之后、滑动窗口之前**，且复数摘要要**合并成一条**再放。
-> 完整推导见 [[2026-11-26 Spring AI 摘要压缩与前缀缓存 课堂笔记整理]] 的四种模式。
+> 完整推导见 [2026-11-26 Spring AI 摘要压缩与前缀缓存 课堂笔记整理](<../../课堂笔记/2026-11-26 Spring AI 摘要压缩与前缀缓存 课堂笔记整理.md>) 的四种模式。
 
 摘要 Prompt 的三条硬要求：
 
@@ -357,10 +357,10 @@ logging:
 
 ## 相关笔记
 
-- [[2026-11-25 Spring AI 记忆体系 课堂笔记整理]]：advisor 自动入链、自研 `MybatisChatMemoryRepository`、userId 编进 conversationId、窗口策略与真实验证
-- [[2026-11-26 Spring AI 摘要压缩与前缀缓存 课堂笔记整理]]：摘要表设计、压缩后剔除原文、锚点 bug、四种摘要插入模式
-- [[Week-XX AI-Agent开发]] 模块三：RAG 与 Memory
-- [[Java服务端-知识-BASE]]：`比较视角：内存记忆 vs 持久化记忆`
+- [2026-11-25 Spring AI 记忆体系 课堂笔记整理](<../../课堂笔记/2026-11-25 Spring AI 记忆体系 课堂笔记整理.md>)：advisor 自动入链、自研 `MybatisChatMemoryRepository`、userId 编进 conversationId、窗口策略与真实验证
+- [2026-11-26 Spring AI 摘要压缩与前缀缓存 课堂笔记整理](<../../课堂笔记/2026-11-26 Spring AI 摘要压缩与前缀缓存 课堂笔记整理.md>)：摘要表设计、压缩后剔除原文、锚点 bug、四种摘要插入模式
+- [Week-XX AI-Agent开发](<../../课程BASE/Week-XX AI-Agent开发.md>) 模块三：RAG 与 Memory
+- Java服务端-知识-BASE：`比较视角：内存记忆 vs 持久化记忆`
 
 ## 原文出处
 

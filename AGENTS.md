@@ -14,7 +14,7 @@
 | `README.md` | 策展面 | Active | 只放第一眼内容；不放大图或自动生成的统计卡片 |
 | `projects/`、`notes/`、`research/` | 展示面 | Stable | T1 可理解，`projects/` 达 T2 |
 | `resume/` 主链 | 可复用面 | Active | T2：单一数据源、可一键重建 |
-| `archive/` | 存档面 | Archived | 只要求可追溯，不维护 |
+| `_archive/`（原 `archive/`） | 存档面 | Archived | 只要求可追溯，不维护 |
 | `scripts/`、`.github/` | 支撑面 | Active | 服务于以上三面，不自成目的 |
 
 改动任何文件前，先确认它属于表中哪一行；不属于任何一行，就不该留在公开面。
@@ -39,12 +39,12 @@
 |---|---|---|
 | `notes/` | **个人手写**（含 AI 辅助整理稿） | 学习笔记、面经、八股；2026-12-04 从 Obsidian 笔记库迁入五系列 96 篇（选材与脱敏记录见 notes/README「来源与许可说明」） |
 | `projects/`、`research/` | 手写 + AI 辅助 | 架构文档与论文草稿，事实由宿负责 |
-| `resume/handwritten/` | **个人手写** | 对外简历正文唯一真源；AI 不得改写，只能经 `agent/drafts/` 供宿采纳改写 |
+| `resume/handwritten/` | **对外简历定稿真源** | 由 AI 直接编写与维护（2026-12-25 宿拍板废止「AI 不得代写 / 须宿亲笔」限制），宿只负责口径终审与拍板 |
 | `resume/agent/` | **AI 生成** | findings（技术架构发现）+ drafts（文案草稿），非对外正文 |
 | `resume/data/`（未入库） | AI 维护 | 证据等级台账、周报蒸馏素材库（gitignored，本仓 public 且有 auto-push，禁止入库） |
 | `README.md`、本文件 | 混合 | 结构性文字 AI 起草、宿裁定 |
 
-原则：对外简历正文只认 `resume/handwritten/`；AI 内容必须带 `_provenance_` 与数字来源等级；数字权威性顺序 = 手写区事实块（经核验）> agent/findings > 历史文档。
+原则：对外简历正文只认 `resume/handwritten/`（AI 直接维护定稿）；`agent/` 只作素材发现与候选草稿来源；数字权威性顺序 = 已核验事实块（API/本机实测）> agent/findings > 历史文档；投递到 BOSS 线上前仍以宿终审为准。
 
 ---
 
@@ -56,10 +56,10 @@
 
 - `README.md`：GitHub 主页入口，按维护状态列出项目并提供可运行产物的下载入口。
 - `projects/`：三个主力项目（Clarity、devbase、syncthing-rust）的架构说明文档。
-- `resume/`：模块化简历——可插拔内容模块 + 拼装配置 + Jinja2/Typst 模板，一键构建 PDF。
+- `resume/`：简历工程——`handwritten/` 定稿真源（profile + 项目单文件 + 整版样张 md）与 `previews/` 已导出 PDF；`agent/` 存素材发现与候选草稿（旧 Jinja2/Typst 拼装管线已于 2026-12-04 退役）。
 - `notes/`：学习笔记库，包括项目学习路线、项目面试攻略、通用技术笔记、面经分享。
 - `research/`：RAG 输出结构实证研究草稿。
-- `scripts/` 与 `.claude/scripts/`：Windows 定时自动 push 脚本。
+- `scripts/` 与 `.claude/scripts/`：Windows 定时自动 push 脚本（计划任务 `juice094-auto-push` 当前实测为 **Disabled**，不会自动提交推送；若启用注意本仓 public）。
 - `.agents/skills/`：Claude Code Agent 技能定义（简历优化、简历审查、面试模拟）。
 - `.github/workflows/build.yml`：简历 PDF 自动构建 CI。
 
@@ -89,7 +89,7 @@ juice094/
 │   └── syncthing-rust.md
 ├── resume/
 │   ├── README.md                 # 双区治理说明
-│   ├── handwritten/              # 手写区：对外正文唯一真源（profile + 每项目一 md）
+│   ├── handwritten/              # 定稿真源（AI 直接维护：profile + 每项目一 md + 两版整版样张）
 │   ├── agent/                    # AI 辅助区：findings/（技术架构发现）+ drafts/（文案草稿）
 │   └── data/                     # 内部台账（gitignored，永不入库）
 ├── notes/                          # 学习笔记库
@@ -109,21 +109,21 @@ juice094/
 
 ## 技术栈与运行时
 
-- **内容类型**：纯 Markdown 文档 + YAML 内容模块 + Jinja2 / Typst 模板 + PowerShell / Batch 脚本。
+- **内容类型**：纯 Markdown 文档 + 少量 PowerShell / Batch 脚本（旧 Jinja2 / Typst 拼装管线已于 2026-12-04 退役）。
 - **无应用代码**：本仓库不含 `Cargo.toml`、`package.json`、`pyproject.toml` 等应用级配置；`.gitignore` 仅处理文档产物。
 - **主要语言**：简体中文；简历/面试资料以中文为主。
 - **Obsidian**：`.obsidian/` 为本地 Obsidian 工作区配置，已加入 `.gitignore`，不应提交。
-- **简历模板**：`resume/templates/` 只保留现役 Jinja2 拼装模板（`resume.typ.j2` / `resume.md.j2`）；第三方 LaTeX 模板（billryan / liweitianux）与 typst-damo 实验稿已于 2026-12-04 退役入回收站，需要时从上游或 git 历史取回。
+- **简历模板**：旧 `resume/templates/` 拼装模板与 YAML 配置已于 2026-12-04 退役，仓内不再维护模板管线；需要 PDF 时从 `handwritten/` 导出，仓内 `resume/previews/` 存放已验证导出的 PDF。
 
 ---
 
 ## 构建、生成与自动化命令
 
-### 简历工程（双区隔离，2026-12-04 定稿）
+### 简历工程（AI 直接维护定稿，2026-12-25 修订）
 
-**无构建管线**——统一格式模板与 YAML 拼装链（build.py / configs / templates / CI 构建）已于 2026-12-04 退役入回收站：简历正文由宿在 `resume/handwritten/` 亲笔调控与编写，表达方式不设模板；AI 只在 `resume/agent/` 落发现（findings）与草稿（drafts）。PDF 需要时自行导出（pandoc / typst / Word 均可），仓内不维护渲染链。
+**无构建管线**——统一格式模板与 YAML 拼装链（build.py / configs / templates / CI 构建）已于 2026-12-04 退役，`.github/workflows/` 当前为空、无活简历 CI。简历正文唯一真源在 `resume/handwritten/`：**2026-12-25 起宿明确废止「AI 不得代写」限制，由 AI 直接编写、更新与维护 `handwritten/` 正文**，`resume/agent/`（findings / drafts）作为素材与候选来源。PDF 使用已导出的 `resume/previews/` 或按需用外部工具导出，仓内不维护渲染链。
 
-治理规则见 `resume/README.md`；核心三条：AI 不改写手写区正文；数字只取 API 可验或实测值；内部台账（`resume/data/`，gitignored）永不入库。
+治理规则见 `resume/README.md`；核心纪律：数字只取 API 可验或仓库内实测值（禁用未复跑的过期数字）；内部台账（`resume/data/`）与阴阳内部稿 gitignored 永不入库；公开链接只填实测公开的仓库，私有仓不贴链接也不在对外正文写「私有」。
 
 ### 定时同步脚本
 
@@ -143,10 +143,10 @@ juice094/
 
 ### 简历风格
 
-- 使用 **STAR 法则**（Situation-Task-Action-Result）描述项目经历。
-- 强调**量化指标**：crate 数量、测试数量、性能数据、二进制大小、准确率等。
+- 写作规则以 `resume/agent/drafts/WRITING-RULES.md`（书面技术文档语域、一 bullet 一决策点）为准；不按僵硬模板拼装。
+- 量化指标须来自 `已核验事实` 块或可复跑实测，禁止把未经证实的估算写进正文。
 - **真实性第一**：禁止编造数据、项目、公司或证书。
-- 定向简历 = 宿在 `resume/handwritten/` 基础上自行维护定向副本；AI 可按岗位出草稿到 `resume/agent/drafts/`。
+- 定向简历 = 在 `resume/handwritten/` 基础上由 AI 直接维护整版定向稿（当前主投版与 Java 保底版各一），草稿过程稿落 `resume/agent/drafts/`。
 - 保持 ATS 友好：单栏、标准标题、常见字体、避免复杂表格承载关键信息。
 
 ### 项目文档风格
@@ -167,8 +167,7 @@ juice094/
 - **简历质量检查**：由 `.agents/skills/resume-reviewer/SKILL.md` 定义，流程包括：
   - PDF 可视化检查（`pdftoppm` 转 PNG）。
   - PDF 文本完整性检查（`pdftotext`）。
-  - Typst 模板检查（中文字体栈、页边距、私有仓分支、过滤器接线）。
-  - 内容模块检查（`_meta.provenance` 标注、数字与内部台账一致、无占位符）。
+  - 定稿正文检查（数字与「已核验事实」块一致、无 `（待写）` 占位、无禁用的过期数字）。
 - **面试内容质量**：由 `.agents/skills/interview-simulator/SKILL.md` 定义；每次追问只包含 1 个问题，禁止复合提问。
 
 ---
@@ -192,7 +191,7 @@ juice094/
 | 技能 | 文件 | 用途 |
 |------|------|------|
 | `resume-craft` | `.agents/skills/resume-craft/SKILL.md` | 根据目标 JD 优化简历：关键词匹配、STAR 改写、ATS 检查。 |
-| `resume-reviewer` | `.agents/skills/resume-reviewer/SKILL.md` | 检查 PDF / 内容模块 / Typst 模板的排版与内容质量。 |
+| `resume-reviewer` | `.agents/skills/resume-reviewer/SKILL.md` | 检查 PDF / 定稿 Markdown 的排版与内容质量。 |
 | `interview-simulator` | `.agents/skills/interview-simulator/SKILL.md` | 模拟面试官追问训练，覆盖行为、技术、案例面试。 |
 
 ---
@@ -201,9 +200,9 @@ juice094/
 
 | 任务 | 命令 / 操作 |
 |------|-------------|
-| 写简历 / 改简历 | 宿在 `resume/handwritten/` 亲笔编写；AI 素材看 `resume/agent/`（规则见 `resume/README.md`） |
+| 写简历 / 改简历 | AI 直接编写维护 `resume/handwritten/`（素材取 `resume/agent/` 与最新简历交接，规则见 `resume/README.md`） |
 | 注册定时 push | 管理员 PowerShell 中执行 `.\scripts\schedule-push.ps1` |
-| 手动触发简历 CI | GitHub Actions → *Build Resume PDF* → *Run workflow* |
+| 获取简历 PDF | 直接用 `resume/previews/` 已验证 PDF，或按 `handwritten/` 最新正文用外部工具导出 |
 | 更新项目架构说明 | 编辑 `projects/<project>.md`，保持与 `README.md` 数据一致 |
 | 更新学习笔记 | 编辑 `notes/` 下对应文件，并更新 `notes/README.md` 索引 |
 | 新增 Agent 技能 | 在 `.agents/skills/<skill>/SKILL.md` 中定义，遵循现有 YAML frontmatter |

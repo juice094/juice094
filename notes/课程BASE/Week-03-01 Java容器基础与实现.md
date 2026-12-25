@@ -68,21 +68,20 @@ Java 容器位于 `java.util` 包，分为两大平级体系：
 > **口诀**：List 可重复有顺序，Set 去重有一套，Map 存键值对，Queue 排队讲先后。
 
 ### 架构图
-![[Week03-Java 集合框架.canvas]]
 
 > `Collection` 与 `Map` 是顶层根接口；`List`/`Set`/`Queue` 继承 `Collection`；`Map` 独立。`LinkedList` 同时实现 `List` 和 `Deque`。
 
-#### ![[Java容器-知识-BASE#容器顶层选型速查]]
+#### 
 
 ### 核心操作速记
 
 容器方法虽然繁多，但可以按 **"动词族"** 来归类：
 
-#### ![[Java容器-知识-BASE#容器方法族谱速查]]
+#### 
 
-#### ![[Java容器-知识-BASE#Queue / Deque 方法全景速查]]
+#### 
 
-#### ![[Java容器-知识-BASE#比较视角：Stack vs Deque]]
+#### 
 
 #### 速背口诀
 ```text
@@ -177,7 +176,7 @@ deque.add(1, 2);     // [1,2,3]
 System.out.println(deque.pollFirst()); // 弹出 1
 ```
 
-#### ![[Java容器-知识-BASE#比较视角：ArrayList vs LinkedList vs Vector]]
+#### 
 
 ## 四、Set 实现详解
 
@@ -240,9 +239,9 @@ System.out.println(set.floor(6));    // 5(≤6 的最大元素)
 System.out.println(set.pollFirst()); // 2(移除并返回最小)
 ```
 
-#### ![[Java容器-知识-BASE#比较视角：HashSet vs LinkedHashSet vs TreeSet]]
+#### 
 
-#### ![[Java容器-知识-BASE#容器选型决策指南]]
+#### 
 
 ## 五、Map 实现详解(面试核心)
 
@@ -325,19 +324,19 @@ public class MapDemo {
 - **WeakHashMap**：Key 使用弱引用，GC 时自动回收，适用于缓存。
 - **ConcurrentHashMap**：高并发首选，JDK 1.7 分段锁，JDK 1.8 CAS + synchronized 锁头节点。
 
-#### ![[Java容器-知识-BASE#比较视角：HashMap vs LinkedHashMap vs TreeMap vs 遗留/并发实现]]
+#### 
 
 ### 5.5 笔试深挖：HashMap 与 ConcurrentHashMap
 
-#### ![[Java容器-知识-BASE#HashMap 面试与流程总表]]
+#### 
 
-#### ![[Java容器-知识-BASE#HashMap 并发与树化总表]]
+#### 
 
 ## 六、HashMap 源码深度解析
 
 ### 1. 核心数据结构
 
-#### ![[Java容器-知识-BASE#HashMap 核心机制总表]]
+#### 
 
 ```java
 public class HashMap<K,V> extends AbstractMap<K,V> {
@@ -463,15 +462,10 @@ final V putVal(int hash, K key, V value, boolean onlyIfAbsent, boolean evict) {
 ```
 
 #### 3.3 put 流程可视化
-![[Week03-HashMap put 流程.canvas]]
 
 ---
 
 ### 4. 扩容机制(resize)
-
-![[HashMap第一阶段.png]]
-
-![[HashMap第二阶段.png]]
 
 #### 5.1 触发条件
 
@@ -619,9 +613,9 @@ static <K,V> TreeNode<K,V> balanceInsertion(TreeNode<K,V> root, TreeNode<K,V> x)
 }
 ```
 
-#### ![[Java容器-知识-BASE#HashMap 并发与树化总表]]
+#### 
 
-#### ![[Java容器-知识-BASE#HashMap 并发与树化总表]]
+#### 
 
 ```java
 final void removeTreeNode(HashMap<K,V> map, Node<K,V>[] tab, boolean movable) {
@@ -637,12 +631,12 @@ final void removeTreeNode(HashMap<K,V> map, Node<K,V>[] tab, boolean movable) {
 
 ---
 
-#### ![[Java容器-知识-BASE#HashMap 面试与流程总表]]
+#### 
 
 # 七、容器选型指南
 
 > 综合以上实现差异，实际开发中按“接口 → 有序性 → 线程安全 → 特殊需求”四层决策。
 
-### ![[Java容器-知识-BASE#比较视角与速查总表（Java 容器）]]
+### 
 
-### ![[Java容器-知识-BASE#容器总复习口诀]]
+### 

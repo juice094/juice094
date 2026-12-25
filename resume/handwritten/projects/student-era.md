@@ -1,27 +1,21 @@
 ---
 project: student-era
 period: 2026.04 — 2026.07
-repo: https://github.com/juice094/student-era
-status: 已归档（按需启用的可选模块）
-governance: 正文宿写；事实区 AI 辅助维护
+status: 已归档（按需启用的可选模块，默认不进主投简历）
+governance: 正文 AI 直接维护
 ---
 
 # student-era — 数据科学课程项目集
 
-## 已核验事实（引用前核对日期）
+## 已核验事实
 
 | 事实 | 值 | 来源 | 核验日期 |
 |:---|:---|:---|:---|
-| 仓库状态 | 已归档（created 2026-04-20 / pushed 2026-07-20） | GitHub API | 2026-12-04 |
+| 归档区间 | 2026-04 建仓，2026-07 停止更新 | GitHub 元数据（12-04 快照） | 2026-12-04 |
 
-## 正文（宿写）
+## 正文（定稿）
 
-> 素材：`../../agent/drafts/projects/student-era.md`。定位：需要 ML/课程广度时启用，默认不进简历。
-
-### 背景
-
-（待写）
-
-### 内容
-
-（待写：ML（PyTorch/ResNet18）/ Vue 3 前端 / Hadoop·Spark·Kafka 实验）
+- 数据科学专业课程项目归档集（ML / Web 前端 / 大数据基础实验），用于展示本科课程广度，默认不写入一页求职简历正文。
+- 机器学习课程实验：基于 PyTorch 的 ResNet18 图像分类与天气预测回归练习。
+- 前端课程练习：Vue 3 组件化页面与 HTML5 Canvas 小项目。
+- 数据工程课程实验：Hadoop / Spark / Kafka 基础组件实验与 GIS 空间数据分析练习。

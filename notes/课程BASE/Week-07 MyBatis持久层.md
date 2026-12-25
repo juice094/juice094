@@ -6,8 +6,8 @@ tags:
   - 课程
   - mybatis
 ---
-> 前置知识：[[Week-06 数据库BASE]]（SQL）· [[Week-08 JAVA服务端]]（服务端整合）
-> 配套代码：`week7/day-7-2/` · 比较表与速查表集中在 [[MyBatis-知识-BASE]]
+> 前置知识：[Week-06 数据库BASE](<Week-06 数据库BASE.md>)（SQL）· [Week-08 JAVA服务端](<Week-08 JAVA服务端.md>)（服务端整合）
+> 配套代码：`week7/day-7-2/` · 比较表与速查表集中在 MyBatis-知识-BASE
 
 ## 0. 总览：MyBatis 是什么
 
@@ -25,7 +25,7 @@ mybatis-config.xml 读取配置
 
 口诀：**工厂建会话，会话取代理，代理调方法，XML 配语句**。
 
-#### ![[SQL数据库知识-BASE#MyBatis 核心对象生命周期]]
+#### 
 
 ### 最小骨架
 
@@ -93,7 +93,7 @@ MyBatis 启动时会用 DTD 校验配置文件，子元素**必须按固定顺�
 
 `environments` 可以配多套（dev / prod），`default` 指定用哪套；`POOLED` 表示使用 MyBatis 自带连接池（复用连接，避免每次新建 TCP）。
 
-#### ![[SQL数据库知识-BASE#MyBatis XML 配置标签速查]]
+#### 
 
 ---
 
@@ -131,7 +131,7 @@ MyBatis 启动时会用 DTD 校验配置文件，子元素**必须按固定顺�
 
 ⚠️ 踩坑实录：`select` 既不写 `resultType` 也不写 `resultMap`——编译能过，运行查询结果全为 `null`，因为框架不知道把结果组装成什么对象。
 
-#### ![[MyBatis-知识-BASE#比较视角：resultType vs resultMap]]
+#### 
 
 ### 2.3 as 别名：另一条桥
 
@@ -202,7 +202,7 @@ select a.id as id, u.pwd as password from ...
 - `ofType` 指定集合**元素**类型，必填——报 `Ambiguous collection type` 就是缺它。
 - 此片段不是独立文件，放在 `type="...User"` 的 `<resultMap>` 内部使用（完整骨架见 §4.2）。
 
-#### ![[MyBatis-知识-BASE#resultMap 关联映射元素速查]]
+#### 
 
 ---
 
@@ -277,7 +277,7 @@ JOIN 出 N 行，靠 resultMap 的 collection **按主键合并**成 1 个 User 
 
 ⚠️ 项目状态说明：这套写法在 `usermapper.xml` 里以**整段注释**的形式保留（文件顶部注释块），当前生效的是 §4.1 的联查版。自己动手时，把注释块启用、生效版注释掉即可。
 
-#### ![[MyBatis-知识-BASE#比较视角：联查 JOIN vs 嵌套子查询]]
+#### 
 
 ---
 
@@ -292,7 +292,7 @@ JOIN 出 N 行，靠 resultMap 的 collection **按主键合并**成 1 个 User 
 
 多参数时规则简单：有 `@Param` 按注解名，没有则只能用 `param1` / `param2` 或 `arg0` / `arg1`——所以多参数建议一律加 `@Param`。
 
-#### ![[MyBatis-知识-BASE#参数传递四形态速查]]
+#### 
 
 ### 5.2 踩坑实录
 
@@ -384,7 +384,7 @@ where id = #{address.id}
 
 与 `<set>` 解决逗号同理：多个 `<if>` 拼 `where` 条件时，第一个条件前多出来的 `AND` 由 `<where>` 自动剔除（末尾多余的 `AND` / `OR` 也一并处理）。
 
-#### ![[MyBatis-知识-BASE#动态 SQL 标签速查]]
+#### 
 
 ---
 
@@ -405,7 +405,7 @@ where id = #{address.id}
 
 ⚠️ 踩坑实录：`resultType` 误写成实体类全名。selectKey 查的是**主键值**，类型是主键的 Java 类型，不是实体类型。
 
-#### ![[MyBatis-知识-BASE#selectKey 主键回填属性速查]]
+#### 
 
 > 三种回填方式（useGeneratedKeys / AFTER / BEFORE）的选型对比见 §16.2。
 
@@ -422,7 +422,7 @@ List<Address> selectMy(@Param("uid") Integer uid);
 
 口诀：**简单注解，复杂 XML**。需要 `<if>` / `<set>` / resultMap 关联映射时，注解力不从心。
 
-#### ![[MyBatis-知识-BASE#比较视角：XML 映射 vs 注解式]]
+#### 
 
 ---
 
@@ -453,7 +453,7 @@ Address a = new Address(7, "国家", "省份", "城市", "街道", u);
 
 以下异常表全部来自 `day-7-2` 实战，按"异常 → 根因 → 排查方向"三列组织：
 
-#### ![[MyBatis-知识-BASE#MyBatis 异常速查表]]
+#### 
 
 排查总纲：**先看 Caused by 最底层一行，它才是真根因**；SQL 类错误一律先拷到 MySQL 客户端验证。
 
@@ -505,7 +505,7 @@ week7/day-7-2/
 
 > **面试一句话**：自增快但分布式不可用；UUID 全局唯一但无序、占空间大；雪花算法用"时间戳 + 机器号 + 序列号"编码，兼得唯一、有序、可定位。
 
-#### ![[SQL数据库知识-BASE#比较视角：分布式 ID 方案]]
+#### 
 
 ### 13.2 selectKey 的另一种用法：BEFORE 生成式
 
@@ -520,7 +520,7 @@ day-7-2 员工表用的是 uuid 主键：insert 里 `replace(uuid())` 生成主�
 </insert>
 ```
 
-#### ![[MyBatis-知识-BASE#比较视角：selectKey BEFORE 生成 vs AFTER 回查]]
+#### 
 
 ### 13.3 物理分页 vs 逻辑分页
 
@@ -529,7 +529,7 @@ day-7-2 员工表用的是 uuid 主键：insert 里 `replace(uuid())` 生成主�
 - 分库分表后的分页是老大难（PageHelper 也绕不开），多为遗留项目问题。
 - **课程结论：以后使用物理分页。**
 
-#### ![[SQL数据库知识-BASE#比较视角：物理分页 vs 逻辑分页]]
+#### 
 
 > 课程预告（延后学习，暂不进复习资料）：redis 消息队列（导入二级缓存）→ Spring 微服务 → SPI（少问但需知，见 SQL BASE 现有表）→ 拦截器。
 
@@ -576,8 +576,6 @@ uid int);
 ```
 
 课堂白板（数据字典的实体拆分思路：学生/班级/教师与其信息表分离）：
-
-![[Week06-数据字典示例.canvas]]
 
 ### 14.2 设计权衡（课堂讨论结论）
 
@@ -639,7 +637,7 @@ public class MybatisUtil {
 }
 ```
 
-#### ![[MyBatis-知识-BASE#MybatisUtil 单例与 ThreadLocal 速查]]
+#### 
 
 ### 14.4 三层调用链
 
@@ -668,7 +666,7 @@ batchInsert（foreach 批量插入）：
 
 **命名映射两路**：`mapUnderscoreToCamelCase=true` 让下划线列名自动转驼峰；或显式 resultMap 逐列桥接。同一张表二选一，不要重复映射。
 
-#### ![[MyBatis-知识-BASE#三层职责与业务层经验速查]]
+#### 
 
 ### 14.5 配置速查（生产形态 mybatis-config.xml）
 
@@ -684,7 +682,7 @@ batchInsert（foreach 批量插入）：
 
 ⚠️ plugins 须写在 environments 之前（DTD 顺序）。
 
-#### ![[MyBatis-知识-BASE#配置速查（mybatis-config.xml 生产形态）]]
+#### 
 
 ---
 
@@ -694,9 +692,7 @@ batchInsert（foreach 批量插入）：
 
 **缓存生效顺序**：一次查询先查一级缓存（SqlSession 级，内存，默认开启）→ 未命中查二级缓存（namespace 级，可自定义存内存或硬盘，默认关闭）→ 仍未命中才查数据库；命中后逐级回填。
 
-![[Week06-MyBatis缓存层级.canvas]]
-
-#### ![[MyBatis-知识-BASE#比较视角：一级缓存 vs 二级缓存]]
+#### 
 
 > **使用纪律**：一级缓存随 SqlSession 生灭，练手无感；二级缓存开启后，⚠️ 联查场景另一张表的更新不会失效本 namespace 缓存（脏读），生产环境统一改用 redis 这类集中缓存。
 
@@ -740,7 +736,7 @@ day-7-4 班级表批量插入，自增主键逐条回填每个对象：
 </insert>
 ```
 
-#### ![[MyBatis-知识-BASE#比较视角：主键回填三方式]]
+#### 
 
 ### 16.3 登录闭环：查凭证 → 记一笔
 
@@ -781,7 +777,7 @@ public class MyBatisUtils {
 
 > static 块初始化失败直接抛 `RuntimeException`——**初始化异常不允许静默吞掉**（对比 §14.3 构造器抛 IOException 一路 throws 到 main 的写法）。
 
-#### ![[MyBatis-知识-BASE#MyBatis 工具类写法演进对比]]
+#### 
 
 ### 16.5 批量造数：存储过程 vs 应用层 foreach
 
@@ -809,4 +805,4 @@ public class MyBatisUtils {
 | 一级缓存 vs 二级缓存 | 一级 SqlSession 级默认开；二级 namespace 级默认关、易脏读，生产用 redis |
 | selectKey vs useGeneratedKeys | MySQL 自增优先 useGeneratedKeys 一行搞定；应用发号（uuid/雪花）才用 BEFORE |
 
-速查入口：[[MyBatis-知识-BASE#参数传递四形态速查|参数四形态]] · [[MyBatis-知识-BASE#动态 SQL 标签速查|动态 SQL 标签]] · [[MyBatis-知识-BASE#selectKey 主键回填属性速查|selectKey]] · [[MyBatis-知识-BASE#比较视角：selectKey BEFORE 生成 vs AFTER 回查|selectKey 两式]] · [[MyBatis-知识-BASE#比较视角：主键回填三方式|回填三方式]] · [[MyBatis-知识-BASE#resultMap 关联映射元素速查|关联映射元素]] · [[MyBatis-知识-BASE#MyBatis 异常速查表|异常速查]] · [[MyBatis-知识-BASE#三层职责与业务层经验速查|三层职责]] · [[MyBatis-知识-BASE#MybatisUtil 单例与 ThreadLocal 速查|MybatisUtil]] · [[MyBatis-知识-BASE#MyBatis 工具类写法演进对比|工具类演进]] · [[SQL数据库知识-BASE#比较视角：分布式 ID 方案|分布式 ID]] · [[SQL数据库知识-BASE#比较视角：物理分页 vs 逻辑分页|分页方案]] · [[MyBatis-知识-BASE#比较视角：一级缓存 vs 二级缓存|缓存层级]]
+速查入口：参数四形态 · 动态 SQL 标签 · selectKey · selectKey 两式 · 回填三方式 · 关联映射元素 · 异常速查 · 三层职责 · MybatisUtil · 工具类演进 · 分布式 ID · 分页方案 · 缓存层级

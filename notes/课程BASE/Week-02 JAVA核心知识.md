@@ -18,7 +18,7 @@ mastered:
   - **引用类型**：类、接口、数组、枚举，栈存地址（引用），堆存对象实体。
 - **JVM 内存结构（重点）**：
 
-#### ![[Java基础-知识-BASE#JVM 内存区域]]
+#### 
 
 > **核心**：方法代码（静态&动态）全部在元空间（非堆），**不在堆里**。堆里的对象只存字段数据和对象头。
 
@@ -55,11 +55,11 @@ Student s = new Student();    // s存Student对象的地址
 
 ### 1.5 四种引用类型（笔试深挖）
 
-#### ![[Java基础-知识-BASE#四种引用类型速查]]
+#### 
 
 ### 1.6 深拷贝 vs 浅拷贝（笔试深挖）
 
-#### ![[Java基础-知识-BASE#比较视角：深拷贝 vs 浅拷贝]]
+#### 
 
 ---
 
@@ -126,8 +126,6 @@ Phone p = new Phone("华为", 5999);
 p.call("10086");
 ```
 
-
-
 ---
 
 ## 模块三：访问控制
@@ -135,7 +133,7 @@ p.call("10086");
 ### 3.1 知识点
 - 四种修饰符权限（从小到大）：
 
-#### ![[Java基础-知识-BASE#访问控制权限速查]]
+#### 
 
 - **设计原则**：属性 `private`，方法 `public`，子类扩展用 `protected`。
 - **重写规则**：子类重写方法，访问权限**不能降低**（如父类 `protected`，子类只能 `protected` 或 `public`）。
@@ -258,7 +256,7 @@ if (a instanceof Dog) {
 
 ### 5.1 知识点对比
 
-#### ![[Java基础-知识-BASE#比较视角：抽象类 vs 接口（JDK 8+）]]
+#### 
 
 ### 5.2 伪代码
 ```
@@ -297,7 +295,7 @@ class MysqlDB extends DatabaseTemplate implements Backupable {
 
 ### 5.5 笔试深挖：接口 vs 抽象类
 
-#### ![[Java基础-知识-BASE#比较视角：抽象类 vs 接口（JDK 8+）]]
+#### 
 
 ---
 
@@ -307,8 +305,8 @@ class MysqlDB extends DatabaseTemplate implements Backupable {
 
 Java 字符串类由两个核心维度决定：**可变性** 与 **线程安全**。`String` 选择“不可变”换取天然线程安全与常量池复用；`StringBuilder` 与 `StringBuffer` 选择“可变”以避免频繁创建对象，再用是否加锁区分线程场景。
 
-#### ![[Java基础-知识-BASE#比较视角：String vs StringBuilder vs StringBuffer]]
-#### ![[Week02-Java 字符串继承体系.canvas]]
+#### 
+#### 
 
 > 看图记忆：`CharSequence` 是统一接口；`String` 走“不可变”分支，天然线程安全且可入常量池；`AbstractStringBuilder` 走“可变”分支，下分“单线程无锁”和“多线程同步”两个实现。
 
@@ -338,14 +336,14 @@ System.out.println(s1 == s2); // true（常量池复用）
 
 #### AbstractStringBuilder 常用方法
 
-#### ![[Java基础-知识-BASE#StringBuilder / StringBuffer 常用方法速查]]
+#### 
 
 > **口诀**：String 是档案馆（改就复印），Builder 是单人工位（飞快），Buffer 是会议室（排队加锁）。
 > **方法口诀**：追加 insert、删除 delete、替换 reverse、长度 capacity。
 
 #### String 深度考点（笔试深挖）
 
-#### ![[Java基础-知识-BASE#String 深度考点速查]]
+#### 
 
 ### 6.2 日期与时间（Date / Calendar / SimpleDateFormat）
 
@@ -491,15 +489,15 @@ BigDecimal result = bd1.divide(bd2, 2, RoundingMode.HALF_UP);
 
 ### 7.2 常用函数式接口
 
-#### ![[Java基础-知识-BASE#常用函数式接口速查]]
+#### 
 
 ### 7.3 方法引用速查
 
-#### ![[Java基础-知识-BASE#方法引用速查]]
+#### 
 
 ### 7.4 Stream 核心操作：非常重要
 
-#### ![[Java基础-知识-BASE#Stream 核心操作速查]]
+#### 
 
 ### 7.5 代码示例
 
@@ -538,7 +536,7 @@ public class LambdaDemo {
 
 ## 考前速查：Week-02 核心结论
 
-#### ![[Java基础-知识-BASE#比较视角与速查总表（Java 基础）]]
+#### 
 
 ---
 
@@ -577,7 +575,7 @@ Collections.sort(list, (a, b) -> a.length() - b.length());
 
 ### 常用函数式接口
 
-#### ![[Java基础-知识-BASE#常用函数式接口速查]]
+#### 
 
 ### Stream 流水线
 
@@ -591,11 +589,11 @@ list.stream()
 
 **核心方法速查**
 
-#### ![[Java基础-知识-BASE#Stream 核心操作速查]]
+#### 
 
 ### 方法引用
 
-#### ![[Java基础-知识-BASE#方法引用速查]]
+#### 
 
 ### Optional 结合 Lambda
 
@@ -637,7 +635,7 @@ System.out.println(result); // [30, 24, 20, 14]
 
 ## 易混淆概念辨析
 
-#### ![[Java基础-知识-BASE#易混淆概念辨析]]
+#### 
 
 ### equals() 与 hashCode() 契约（笔试深挖）
 
@@ -649,7 +647,7 @@ System.out.println(result); // [30, 24, 20, 14]
 
 ## 附录：快速记忆对比表
 
-#### ![[Java基础-知识-BASE#快速记忆对比表]]
+#### 
 
 ---
 
@@ -678,7 +676,7 @@ System.out.println(result); // [30, 24, 20, 14]
 
 ## 比较视角与速查总表（Java 基础）
 
-#### ![[Java基础-知识-BASE#比较视角与速查总表（Java 基础）]]
+#### 
 
 ---
 
@@ -686,9 +684,9 @@ System.out.println(result); // [30, 24, 20, 14]
 
 | 主题 | 入口 |
 | :--- | :--- |
-| 泛型深入 | [[2026-08-24 问答主题索引\|Q2 泛型]] |
-| 类加载器 | [[2026-08-24 问答主题索引\|Q7 类加载器]] |
-| 反射 | [[2026-08-24 问答主题索引\|Q8/Q9 反射]] |
-| 序列化 | [[2026-08-24 问答主题索引\|Q13 序列化]] |
+| 泛型深入 | [Q2 泛型](<../通用八股/专题复习/2026-08-24 问答主题索引.md>) |
+| 类加载器 | [Q7 类加载器](<../通用八股/专题复习/2026-08-24 问答主题索引.md>) |
+| 反射 | [Q8/Q9 反射](<../通用八股/专题复习/2026-08-24 问答主题索引.md>) |
+| 序列化 | [Q13 序列化](<../通用八股/专题复习/2026-08-24 问答主题索引.md>) |
 
 ---

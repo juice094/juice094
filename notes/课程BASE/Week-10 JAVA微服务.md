@@ -209,9 +209,9 @@ CompletableFuture.supplyAsync(() -> productClient.getProduct(id));
   - **Feign 源码**：基于 JDK 动态代理，封装 HTTP 请求（默认 Apache HttpClient 或 OkHttp）。
   - **ShardingSphere 源码**：SQL 解析引擎（Parse -> Router -> Rewrite -> Execute -> Merge），分片算法通过 SPI 机制加载。
 
-- **【课堂实操（2026-10-27）】** OpenFeign 调用链现场演示（apifox → gateway → nacos → auth/baodan），四版本代码演进与踩坑实录见 [[2026-10-27 微服务OpenFeign与Redis缓存 课堂笔记整理]]，完整避坑指南（含 10-27 新增坑点 4-6：JSON 反序列化强转、同名 Bean 冲突、漏 @RequestBody）与生产进阶见 [[微服务-Nacos与OpenFeign通讯实战]]。课堂结论：Map 作跨服务传参载体（v1 `Map.of` → v2 `HashMap` → v3 强转翻车 → v4 `JSON.parseObject` 安全转对象 + 构造器注入 + null 兜底）；联调先验证 Authorization/Cookie 透传。
+- **【课堂实操（2026-10-27）】** OpenFeign 调用链现场演示（apifox → gateway → nacos → auth/baodan），四版本代码演进与踩坑实录见 [2026-10-27 微服务OpenFeign与Redis缓存 课堂笔记整理](<../课堂笔记/2026-10-27 微服务OpenFeign与Redis缓存 课堂笔记整理.md>)，完整避坑指南（含 10-27 新增坑点 4-6：JSON 反序列化强转、同名 Bean 冲突、漏 @RequestBody）与生产进阶见 [微服务-Nacos与OpenFeign通讯实战](<../通用八股/专题复习/微服务-Nacos与OpenFeign通讯实战.md>)。课堂结论：Map 作跨服务传参载体（v1 `Map.of` → v2 `HashMap` → v3 强转翻车 → v4 `JSON.parseObject` 安全转对象 + 构造器注入 + null 兜底）；联调先验证 Authorization/Cookie 透传。
 
-- **【课堂实操（2026-11-09）】** 分库分表与 Mycat 专题（三动因 → 垂直/水平 → 哈希 vs 范围时间 → proxy/client 两层中间件 → 五大后遗症 → 读写分离缓存坑），完整整理稿含 4 张时序图（分片路由、Mycat 代理链、基因法、主从延迟回填失败路径）见 [[2026-11-09 分库分表与Mycat 课堂笔记整理]]，四分区 canvas 见 `assets/2026-11-09 分库分表与Mycat 课堂笔记.canvas`；本机三节点集群的配置逐行讲解、MariaDB 驱动选型与 7 个实测坑见 [[Mycat Docker 集群实战：读写分离与分片配置全解]]（2026-11-10 端到端跑通）。课堂结论：分库分表是最后手段（索引→缓存→读写分离→垂直→水平）；历史数据按时间归档 + 热数据哈希分散是现实常态；基因法用订单号低位冗余换"按订单号路由"能力，免映射表。
+- **【课堂实操（2026-11-09）】** 分库分表与 Mycat 专题（三动因 → 垂直/水平 → 哈希 vs 范围时间 → proxy/client 两层中间件 → 五大后遗症 → 读写分离缓存坑），完整整理稿含 4 张时序图（分片路由、Mycat 代理链、基因法、主从延迟回填失败路径）见 [2026-11-09 分库分表与Mycat 课堂笔记整理](<../课堂笔记/2026-11-09 分库分表与Mycat 课堂笔记整理.md>)，四分区 canvas 见 `assets/2026-11-09 分库分表与Mycat 课堂笔记.canvas`；本机三节点集群的配置逐行讲解、MariaDB 驱动选型与 7 个实测坑见 [Mycat Docker 集群实战：读写分离与分片配置全解](<../通用八股/专题复习/Mycat Docker 集群实战：读写分离与分片配置全解.md>)（2026-11-10 端到端跑通）。课堂结论：分库分表是最后手段（索引→缓存→读写分离→垂直→水平）；历史数据按时间归档 + 热数据哈希分散是现实常态；基因法用订单号低位冗余换"按订单号路由"能力，免映射表。
 
 ---
 
@@ -310,9 +310,9 @@ public void updateProduct(Product product) {
   - **Redis 源码级**：单线程基于 `aeEventLoop` 处理网络请求（Epoll），避免多线程竞争锁；`ZSet` 底层使用跳表（SkipList）。（面试题）
   - **持久化**：RDB（`fork` 子进程写快照）与 AOF（`appendfsync` 策略）的源码执行流程。
 
-- **【课堂实操（2026-10-27）】** Redis 缓存三大经典问题课堂精讲：穿透=查不到（多级校验+布隆过滤器）、击穿=热点 Key 过期（分布式互斥锁治本/逻辑过期治标）、雪崩=大批量 Key 同时过期（随机 TTL+预热+熔断降级）。课堂口径：预热防雪崩不防击穿；Redis 是热点压力的分担护盾；热点数据判断后转交热点微服务；雪崩答题走"发生→预防→挽救"三问。深度防御体系（含分布式锁/降级配置/监控应急代码）见 [[Redis缓存三大经典问题：穿透、击穿、雪崩的防御体系与实践方案]]，提纲口径见 [[Redis 面试专题]]，课堂实录见 [[2026-10-27 微服务OpenFeign与Redis缓存 课堂笔记整理]]。
+- **【课堂实操（2026-10-27）】** Redis 缓存三大经典问题课堂精讲：穿透=查不到（多级校验+布隆过滤器）、击穿=热点 Key 过期（分布式互斥锁治本/逻辑过期治标）、雪崩=大批量 Key 同时过期（随机 TTL+预热+熔断降级）。课堂口径：预热防雪崩不防击穿；Redis 是热点压力的分担护盾；热点数据判断后转交热点微服务；雪崩答题走"发生→预防→挽救"三问。深度防御体系（含分布式锁/降级配置/监控应急代码）见 [Redis缓存三大经典问题：穿透、击穿、雪崩的防御体系与实践方案](<../通用八股/专题复习/Redis缓存三大经典问题：穿透、击穿、雪崩的防御体系与实践方案.md>)，提纲口径见 [Redis 面试专题](<../通用八股/专题复习/Redis 面试专题.md>)，课堂实录见 [2026-10-27 微服务OpenFeign与Redis缓存 课堂笔记整理](<../课堂笔记/2026-10-27 微服务OpenFeign与Redis缓存 课堂笔记整理.md>)。
 
-- **【课堂实操（2026-10-28）】** Spring Cache 注解体系实战：组件全景（Cache/CacheManager/@Cacheable/@CachePut/@CacheEvict/@EnableCaching）→ 参数语义（condition 方法前判断 vs unless 方法后拿"#result"否决；@CacheEvict 的 allEntries/beforeInvocation）→ SpEL 元数据查表（root object 六元 + "#p0/#a0/#result"）→ 最小实验验证缓存命中 → 换 `cache-content` 请求头拼进 SpEL key 强制未命中取数据库真实值。踩坑：form-data 传参绑不上 404；多服务并行调试端口口径（8081+前缀 vs 8082）。实录见 [[2026-10-28 SpringCache与Redis数据类型 课堂笔记整理]]。
+- **【课堂实操（2026-10-28）】** Spring Cache 注解体系实战：组件全景（Cache/CacheManager/@Cacheable/@CachePut/@CacheEvict/@EnableCaching）→ 参数语义（condition 方法前判断 vs unless 方法后拿"#result"否决；@CacheEvict 的 allEntries/beforeInvocation）→ SpEL 元数据查表（root object 六元 + "#p0/#a0/#result"）→ 最小实验验证缓存命中 → 换 `cache-content` 请求头拼进 SpEL key 强制未命中取数据库真实值。踩坑：form-data 传参绑不上 404；多服务并行调试端口口径（8081+前缀 vs 8082）。实录见 [2026-10-28 SpringCache与Redis数据类型 课堂笔记整理](<../课堂笔记/2026-10-28 SpringCache与Redis数据类型 课堂笔记整理.md>)。
 
 ---
 

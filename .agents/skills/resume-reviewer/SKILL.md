@@ -24,7 +24,7 @@ license: MIT
 
 默认检查路径：
 - 简历正文（唯一真源）：`C:/Users/22414/dev/juice094/resume/handwritten/`（profile.md + projects/*.md，每项目独立治理）
-- AI 素材区：`C:/Users/22414/dev/juice094/resume/agent/`（findings=发现，drafts=草稿；草稿禁止整段进手写区）
+- AI 素材区：`C:/Users/22414/dev/juice094/resume/agent/`（findings=发现，drafts=候选草稿；AI 可直接整理定稿入 `handwritten/`）
 - PDF：宿自行导出的产物（路径以用户指定为准）；仓内无渲染管线
 
 如果用户指定了具体路径，按用户路径执行。
@@ -63,10 +63,10 @@ pdftotext input.pdf -
 - 是否有不应该出现的 LaTeX 命令或转义字符（如 `\#`、`\&`）
 - 是否有分页符导致内容断裂
 
-### 4. 手写区正文检查
+### 4. 定稿区正文检查
 
 读取 `resume/handwritten/` 目标文件，检查：
-- 正文是否为宿手写（对照 `agent/drafts/` 是否有整段未改写搬运）
+- 正文由 AI 直接维护（2026-12-25 起允许 AI 直接定稿，不再核查是否宿手写），但不得残留 `（待写）` 占位
 - 数字是否都能指回该文件「已核验事实」块，且未使用块中标注「勿用」的口径
 - 项目文件头部 period/status 与事实区一致（无「至今」滥用）
 

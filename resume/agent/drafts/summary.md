@@ -1,6 +1,6 @@
 # 草稿：个人简介
 
-> _provenance_: ai-assembled · 生成 2026-12-04 · **草稿，采纳须宿亲自改写，禁止整段搬运**
+> _provenance_: ai-assembled · 生成 2026-12-04 · AI 草稿素材（可直接定稿入 `handwritten/`，数字须与已核验事实一致）
 
 Rust + Java 双栈。独立用 Rust 从零构建三个系统级项目：跨设备保持一致的本地 AI Agent、
 无需云盘的 P2P 文件同步工具、把代码和笔记编译成 AI 可理解上下文的开发者知识库；

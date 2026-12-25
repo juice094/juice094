@@ -13,11 +13,11 @@ aliases:
 > 原草稿：`2026-09-11 手写笔记`（已归档 .archive/手写笔记/）（已归档）。本日课程量极大：HTTP 方法 → 请求/响应头深入 → 跨域 → 状态码面试点 → 原生 Servlet + web.xml 实操 → Spring MVC 接管 → 第一个 Spring Boot 项目 → JSON 作业。
 > 表格知识上游：`[[Java服务端-知识-BASE]]`（HTTP 请求方法 / URI vs URL / 跨域 CORS / Servlet 与 web.xml 最小配置）。
 
-#### ![[2026-09-11 从 Servlet 到 Spring Boot.canvas]]
+#### 
 
 ## 一、面试入口：HTTP 方法你真的只用两个
 
-#### ![[Java服务端-知识-BASE#HTTP 请求方法速查]]
+#### 
 
 - 课堂原话：POST 和 DELETE 没区别（实际开发中互相替代）；一般发请求就发 GET/POST 两个，其他用处不大；HEAD 曾用于检查跨域，已被浏览器机制替代。
 - **POST"较安全"是错觉**：仅指参数不在 URL/浏览器历史里，不是加密；GET 快但明文。
@@ -25,7 +25,7 @@ aliases:
 
 ## 二、URI vs URL 与请求行拆解
 
-#### ![[Java服务端-知识-BASE#比较视角：URI vs URL]]
+#### 
 
 课堂在 IDEA 控制台打印原始报文逐行讲：`GET /api/login.do?username=liguocheng&pwd=123456 HTTP/1.1`（请求行，参数明文拼 URL）→ 若干请求头（`Host` / `Connection: keep-alive` / `sec-ch-ua` 客户端提示 / `User-Agent` / `Accept` / `Accept-Encoding` / `Accept-Language` / `Cookie`）。
 
@@ -35,7 +35,7 @@ aliases:
 
 ## 三、跨域 CORS：服务器说了算
 
-#### ![[Java服务端-知识-BASE#跨域 CORS 速查]]
+#### 
 
 课堂实证（F12 看百度真实响应头）：`Access-Control-Allow-Origin: https://www.baidu.com`（**具体域名而非 `*`**）、`Access-Control-Allow-Methods: GET, POST, PUT, DELETE, PATCH, OPTIONS`、`Access-Control-Allow-Credentials: true`、`Access-Control-Max-Age: 86400`。工程化前后端分离中天天见。
 
@@ -55,7 +55,7 @@ Tomcat = "雄猫/阿帕奇公猫"，核心组件 **Catalina**；CATALINA_BASE（
 3. web.xml 声明 + 映射（最小骨架见 BASE 表）
 4. Tomcat 运行配置（踩坑：`Error: Application Server not specified`）
 
-#### ![[Java服务端-知识-BASE#Servlet 与 web.xml 最小配置速查]]
+#### 
 
 ⚠️ **500 实例化 Servlet 类异常**（课堂实测）：Tomcat 9 是 javax 世界，import 了 `jakarta.servlet.*` 就炸。解法：换 javax import 或升 Tomcat 10+。`provided` scope = 编译期要、打包不带（Tomcat lib 自带）。
 

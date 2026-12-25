@@ -9,7 +9,7 @@ tags:
 # HTTPS 与 TLS 握手
 
 > HTTP 是明文，HTTPS = HTTP over TLS：加密、完整性校验、身份认证三件事在握手阶段一次谈妥。本文按"四轮握手 → 证书校验 → TLS 1.3 演进"组织，每节附面试话术。
-> 知识上游：[[Week-04-01 IO与网络]]、[[HTTP协议与SpringMVC]]；总表：![[IO网络-知识-BASE#I/O 与网络考前速查]]。
+> 知识上游：[Week-04-01 IO与网络](<../../课程BASE/Week-04-01 IO与网络.md>)、[HTTP协议与SpringMVC](<HTTP协议与SpringMVC.md>)；总表：。
 
 ## 握手四轮交互
 

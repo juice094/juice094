@@ -592,12 +592,6 @@ ip_hash
 
 hash 引出微服务：什么业务场景下需要引入什么样的业务集群(并不有价值)
 
-![[assets/Pasted image 20261021154311]]
-
-![[assets/Pasted image 20261021154613]]
-
-![[assets/Pasted image 20261021154639]]
-
 ---
 
 redis 日志检查问题
@@ -696,4 +690,3 @@ spring.redis.sentinel.nodes=host1:26379,host2:26379
 如果你使用的是 **Spring Boot 3.x**，需要特别注意：Redis 的配置前缀已从 `spring.redis` **迁移到了 `spring.data.redis`**。例如，主机配置应写为 `spring.data.redis.host`。在从 2.x 升级到 3.x 时，务必更新配置文件中的前缀。
 
 ---
-

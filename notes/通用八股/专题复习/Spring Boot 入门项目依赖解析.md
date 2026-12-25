@@ -224,6 +224,6 @@ dependencies {
 
 ## 七、相关链接
 
-- [[Week-10 JAVA微服务]]
-- [[Week-08 JAVA服务端]]（Spring Boot 核心架构已整合进模块六）
-- [[notes/项目练习/Spring Boot 入门练习-llll]]
+- [Week-10 JAVA微服务](<../../课程BASE/Week-10 JAVA微服务.md>)
+- [Week-08 JAVA服务端](<../../课程BASE/Week-08 JAVA服务端.md>)（Spring Boot 核心架构已整合进模块六）
+- [Spring Boot 入门练习-llll](<../../项目练习/Spring Boot 入门练习-llll.md>)

@@ -12,7 +12,7 @@ tags:
 > 原始材料：`2026-09-16 手写笔记`（课堂流水草稿，已归档 `.archive/手写笔记/`，仅原始原料不作复习材料；本稿不丢信息重排；模糊处标 `[?]`，未作编造）。
 > 表格知识上游：`[[Java服务端-知识-BASE]]`（五种通知对照表已嵌入，不在此内联复制，避免两处漂移）。
 > 本日主线：**Session 融到 Redis（承接昨日）→ Spring 全局异常处理兜底 → AOP 五种通知 → 自定义注解放 AOP 还是拦截器之争 → 拦截器进出规则 → RuoYi 大项目模块管理与登录验证框架**。
-> 主题重叠提示：本文"自定义注解放哪一层"与 [[2026-09-17 手写笔记 Week-09]] 第一节（拦截器 vs AOP）同源，此处按草稿写完整，09-17 稿该节另有展开（含 `week8/10-first-springboot` 的 `WebInterceptor.java` 承接与对比表）。
+> 主题重叠提示：本文"自定义注解放哪一层"与 [2026-09-17 手写笔记 Week-09](<2026-09-17 手写笔记 Week-09.md>) 第一节（拦截器 vs AOP）同源，此处按草稿写完整，09-17 稿该节另有展开（含 `week8/10-first-springboot` 的 `WebInterceptor.java` 承接与对比表）。
 
 ## 〇、承接昨日：Session 的实现方案融到 Redis
 
@@ -36,8 +36,6 @@ public class GlobalExceptionHandler {
 
 > 权威对照表维护在 BASE（与本文同字节，勿改此处）：
 
-![[Java服务端-知识-BASE#AOP 通知类型对照表]]
-
 面试一句话（上游 BASE）：记一条时间轴——`@Before` → [目标方法] → `@AfterReturning` / `@AfterThrowing` → `@After`；`@Around` 把整段包起来，所以最灵活也最危险。
 
 ## 三、自定义注解的实现：放 AOP 还是拦截器
@@ -53,7 +51,7 @@ public class GlobalExceptionHandler {
 - 拦截器只能定义在 Controller 层，无法下沉到 Service 层；AOP 切面可挂在任意 Spring Bean 方法上，处理权限、日志等横切关注点，耦合更低。
 - 全局异常处理"有点像拦截器"：在 Controller **之前 / 之后**执行——但它是只处理异常的出口，规则控制是拦截器的事。
 
-另见 [[2026-09-17 手写笔记 Week-09]] 第一节（拦截器 vs AOP：自定义注解放哪一层），含 `@RequireLogin` 设想与拦截器 / AOP 作用范围对比表。
+另见 [2026-09-17 手写笔记 Week-09](<2026-09-17 手写笔记 Week-09.md>) 第一节（拦截器 vs AOP：自定义注解放哪一层），含 `@RequireLogin` 设想与拦截器 / AOP 作用范围对比表。
 
 ## 四、拦截器的进出规则
 

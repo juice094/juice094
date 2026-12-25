@@ -1,6 +1,6 @@
 # 草稿：企业级团队协作平台（OA）
 
-> _provenance_: ai-assembled · 生成 2026-12-04 · **草稿，采纳须宿亲自改写，禁止整段搬运**
+> _provenance_: ai-assembled · 生成 2026-12-04 · AI 草稿素材（可直接定稿入 `handwritten/`，数字须与已核验事实一致）
 
 
 - period：2026.11 — 至今｜metrics 草稿：Java / Spring Boot / Vue / MySQL / Redis / Docker · 团队协作项目 · 四模块 131 条回归全绿（2026-12 实测）

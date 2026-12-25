@@ -10,8 +10,6 @@ tags:
 > 原始材料：`2026-10-28.md` AI 会话导出（已归档 `.archive/AI 会话/`，仅原始原料不作复习材料）+ 8 张课程截图（9 张去重后，清单见文末，转写后已删）。
 > 本日主线：**Spring Cache 抽象层组件全景（Cache/CacheManager/三注解/开关）→ 注解参数语义（value/key/condition/unless/allEntries/beforeInvocation）→ SpEL 可用元数据查表 → 最小实验（TestService+CacheTestController）→ 两个调试坑（form-data 绑不上 404、端口/前缀两套口径）→ `cache-content` 请求头拼进 SpEL key 强制不命中取数据库真实值 → Redis 数据类型课堂口径（string/list/set/zset/hash/stream 场景）**。
 
-![[2026-10-28 SpringCache与Redis数据类型 课堂笔记.canvas]]
-
 ## 一、面试入口
 
 1. `@Cacheable` 和 `@CachePut`、`@CacheEvict` 各自什么时候用？`condition` 和 `unless` 的区别？
@@ -117,7 +115,7 @@ public Member queryCache(String queryKey, HttpServletRequest httpServletRequest)
 
 ### 3. ⚠️ 坑二：两套端口/前缀口径（104506 vs 113339）
 
-同一接口两个截图口径不一致：8081 + `/micro-baodan` 前缀（404 那次） vs **8082 无前缀**（200 那次，`localhost:8082/cache/queryMy`）。以实际跑通的 8082 为准——注意此前课程把 `micro-auth` 从 8080 挪到 8082（Nacos 占 8080，见 [[微服务-Nacos与OpenFeign通讯实战]] 坑点 1），**本机多个微服务并排调试时端口口径要先确认**。
+同一接口两个截图口径不一致：8081 + `/micro-baodan` 前缀（404 那次） vs **8082 无前缀**（200 那次，`localhost:8082/cache/queryMy`）。以实际跑通的 8082 为准——注意此前课程把 `micro-auth` 从 8080 挪到 8082（Nacos 占 8080，见 [微服务-Nacos与OpenFeign通讯实战](<../通用八股/专题复习/微服务-Nacos与OpenFeign通讯实战.md>) 坑点 1），**本机多个微服务并排调试时端口口径要先确认**。
 
 ### 4. 验证链路（113339）：换请求头 = 换缓存钥匙
 
@@ -136,7 +134,7 @@ public Member queryCache(String queryKey, HttpServletRequest httpServletRequest)
 | hash | 对象属性 |
 | stream | 事件流/消息队列 |
 
-> 课堂原话串：消息请求积压——所有缓存方案**都是保护数据库不被大量访问**。完整类型体系（含 Bitmap/Geo/JSON/概率型结构等扩展类型与选型表）见会话原文（已归档），复习以 [[Redis 面试专题]] 与本表为准。
+> 课堂原话串：消息请求积压——所有缓存方案**都是保护数据库不被大量访问**。完整类型体系（含 Bitmap/Geo/JSON/概率型结构等扩展类型与选型表）见会话原文（已归档），复习以 [Redis 面试专题](<../通用八股/专题复习/Redis 面试专题.md>) 与本表为准。
 
 ## 七、课堂作业与遗留
 
@@ -144,7 +142,7 @@ public Member queryCache(String queryKey, HttpServletRequest httpServletRequest)
 - SpEL 练习：key 用 `#p0 + #root.methodName`；unless 配 `#result == null`；condition 配 `#root.args[0].length() > 2`。
 - 进阶：换成 RedisCacheManager 后，用 redis-cli `KEYS *` 观察 key 的实际形态（前缀、序列化）。
 - 遗留：104506 的请求归属与 authString 灰显语义不可辨 [?]；113339 的 `hellly` 是否笔误 [?]。
-- 承接：Redis 底层数据结构（SDS/quicklist/dict/skiplist/intset/listpack）与命令集见 [[Redis底层数据结构详解]] 与 [[Redis 命令速查]]；持久化与三大问题见 [[Redis 面试专题]]。
+- 承接：Redis 底层数据结构（SDS/quicklist/dict/skiplist/intset/listpack）与命令集见 [Redis底层数据结构详解](<../通用八股/专题复习/Redis底层数据结构详解.md>) 与 [Redis 命令速查](<../通用八股/专题复习/Redis 命令速查.md>)；持久化与三大问题见 [Redis 面试专题](<../通用八股/专题复习/Redis 面试专题.md>)。
 
 ## 附：截图清单（9 张 → 8 张唯一，转写后已删）
 

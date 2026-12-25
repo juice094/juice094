@@ -1,6 +1,6 @@
 # 草稿：syncthing-rust
 
-> _provenance_: ai-assembled · 生成 2026-12-04 · **草稿，采纳须宿亲自改写，禁止整段搬运**
+> _provenance_: ai-assembled · 生成 2026-12-04 · AI 草稿素材（可直接定稿入 `handwritten/`，数字须与已核验事实一致）
 
 
 - period：2026.04 — 2026.11｜metrics 草稿：13 workspace crate（8 库 + 5 二进制）· v3.0.5 · 9 star · Windows 单二进制 ~16 MB

@@ -15,9 +15,9 @@ mastered:
 
 | 本模块用到的前置                                      | 来自                        | 用在哪                                    |
 | :-------------------------------------------- | :------------------------ | :------------------------------------- |
-| 异常体系：受检 vs 非受检（RuntimeException）              | [[Week-02 JAVA核心知识]] 异常处理 | 模块三事务回滚规则——"为什么默认只回滚 RuntimeException" |
-| TCP/HTTP 基础                                   | [[Week-04-01 IO与网络]]      | 模块一全部、模块四 MVC                          |
-| JDBC Connection、事务 commit/rollback、autocommit | [[Week-06 数据库BASE]] 事务章节  | 模块三传播特性与"裸跑"、模块五整合                     |
+| 异常体系：受检 vs 非受检（RuntimeException）              | [Week-02 JAVA核心知识](<Week-02 JAVA核心知识.md>) 异常处理 | 模块三事务回滚规则——"为什么默认只回滚 RuntimeException" |
+| TCP/HTTP 基础                                   | [Week-04-01 IO与网络](<Week-04-01 IO与网络.md>)      | 模块一全部、模块四 MVC                          |
+| JDBC Connection、事务 commit/rollback、autocommit | [Week-06 数据库BASE](<Week-06 数据库BASE.md>) 事务章节  | 模块三传播特性与"裸跑"、模块五整合                     |
 | 动态代理概念                                        | 模块三 知识点                   | 模块三全部（代理生成机制表）                         |
 | Maven 坐标/依赖                                   | llll/ 项目实践                | 模块六 Boot                               |
 
@@ -26,9 +26,7 @@ mastered:
 
 Spring 全家桶不是随机堆积的 API，而是按 **关注点维度** 分层组织：对象生命周期由 IoC 接管，横切关注点由 AOP 统一，Web 请求由 MVC 接入，数据库交互由 MyBatis/Spring Data 持久化，最后由 Spring Boot 把这些能力快速组装起来。
 
-#### ![[Java服务端-知识-BASE#Spring 技术栈设计空间]]
-
-![[Week06-Spring 技术栈.canvas]]
+#### 
 
 > 看图记忆：Spring 技术栈按“关注点”横向分层。先理解 IoC/AOP 这两个地基与增强层，再看 MVC 和 MyBatis 如何分别处理入口和出口，最后 Spring Boot 负责把各层胶水式整合。
 ---
@@ -41,21 +39,21 @@ Spring 全家桶不是随机堆积的 API，而是按 **关注点维度** 分层
 - 常见方法：GET（查）、POST（增）、PUT（改）、DELETE（删）、PATCH（部分改）——对应 RESTful 风格。
 - **HTTP 演进**：HTTP/1.1（持久连接、管线化）→ HTTP/2（二进制分帧、多路复用、头部压缩）→ HTTP/3（基于 QUIC/UDP，解决队头阻塞）。
 
-#### ![[Java服务端-知识-BASE#比较视角：HTTP 请求 vs 响应]]
+#### 
 
 > 协同记忆：请求和响应的结构是对称的——都有“行 + 头 + 体”。区别只在第一行：请求告诉服务器“我要什么”，响应告诉客户端“结果怎样”。
 
 **状态码分类**：
 
-#### ![[Java服务端-知识-BASE#HTTP 状态码分类速查]]
+#### 
 
 **常见请求头**：
 
-#### ![[Java服务端-知识-BASE#HTTP 常见请求头速查]]
+#### 
 
 **常见响应头**：
 
-#### ![[Java服务端-知识-BASE#HTTP 常见响应头速查]]
+#### 
 
 ### 逻辑伪代码
 ```text
@@ -72,9 +70,7 @@ Spring 全家桶不是随机堆积的 API，而是按 **关注点维度** 分层
 
 #### HTTP 与 TCP 的关系（图表记忆）
 
-HTTP 本身是无状态的文本协议，它的请求/响应必须依托一条可靠的 TCP 连接。下面的三次握手图是每次 HTTP 请求前的“预热动作”。关于图表记忆法的完整说明见 [[Map-11 网络协议图表记忆法]]。
-
-![[assets/network/tcp-three-way-handshake.png]]
+HTTP 本身是无状态的文本协议，它的请求/响应必须依托一条可靠的 TCP 连接。下面的三次握手图是每次 HTTP 请求前的“预热动作”。关于图表记忆法的完整说明见 Map-11 网络协议图表记忆法。
 
 > **看图记忆**：HTTP 请求发出去之前，先走 `SYN → SYN+ACK → ACK` 把 TCP 连接建好；连接建好后才能发送 `GET/POST` 报文。
 
@@ -98,13 +94,13 @@ public boolean preHandle(HttpServletRequest request) {
 > 课堂结论：输入网址的本质追问是"消息经历了什么"——**前 3 步是网络（DNS→TCP→HTTP 格式），后面全是服务端**（网关→微服务→鉴权→缓存→业务）。HTTP 无状态，登录态之类全部由应用层规定和维护。
 > 课堂定位语：后台玩的就是数据，"怎么保证数据有效、怎么保证数据安全"是所有面试的实质；与数据无关的不是重点。
 
-#### ![[Java服务端-知识-BASE#浏览器输入网址流程]]
+#### 
 
-#### ![[Java服务端-知识-BASE#比较视角：短连接 vs 伪长连接]]
+#### 
 
-#### ![[Java服务端-知识-BASE#Chrome 开发者工具四面板速查]]
+#### 
 
-#### ![[2026-09-10 HTTP 旅程与开发者工具.canvas]]
+#### 
 
 **课堂验证链路**：`ping baidu.com` 看 DNS 解析（TCP 只认 IP 的证据）→ F12 打开 Network 刷新页面 → 点开任一请求看 Headers 三段结构 → 观察 `User-Agent`（连客户端版本号都暴露）→ 找一条 `Provisional headers` 的请求（未真正发出）。
 
@@ -119,11 +115,11 @@ public boolean preHandle(HttpServletRequest request) {
 > 课堂结论：方法表不用死记——**实际工作 99% 是 GET+POST**（POST 替代 PUT/DELETE）；URI 回答"是谁"、URL 回答"在哪怎么去"；跨域放行与否**由服务器决定**，浏览器只执行服务器的决定。状态码是面试官重点。
 > 课堂定位语：C/S 架构可以不用 HTTP 通讯，B/S（浏览器/服务器）一般必须用。
 
-#### ![[Java服务端-知识-BASE#HTTP 请求方法速查]]
+#### 
 
-#### ![[Java服务端-知识-BASE#比较视角：URI vs URL]]
+#### 
 
-#### ![[Java服务端-知识-BASE#跨域 CORS 速查]]
+#### 
 
 **课堂验证链路**（全在浏览器 F12 Network 完成）：打开百度首页 → 任一接口看 **GET 请求行**（参数明文拼在 URL：`GET /api/login.do?username=...&pwd=... HTTP/1.1`）→ 逐行看请求头（`Host` / `Connection: keep-alive` / `sec-ch-ua` 客户端提示 / `User-Agent` / `Accept` / `Cookie`）→ 切到 Response headers 看**真实 CORS 四件套**（百度实例：`Access-Control-Allow-Origin: https://www.baidu.com` 是具体域名而非 `*`；`Access-Control-Max-Age: 86400`）→ 看 `Set-Cookie` 下发（`Domain/Expires/Secure/SameSite=None`）→ 刷新看 `200 OK (from disk cache)` 缓存命中。
 
@@ -145,8 +141,8 @@ public boolean preHandle(HttpServletRequest request) {
 - **DI（依赖注入）**：容器在创建对象时，自动将其依赖的属性（如 Service 注入到 Controller）设置进去。
 - **三大核心**：IoC、AOP、事务管理（声明式事务）。
 - **Bean 作用域**：默认单例（Singleton），也可配置原型（Prototype）等。
-#### ![[Java服务端-知识-BASE#Spring Bean 生命周期与三级缓存]]
-#### ![[Java服务端-知识-BASE#比较视角：IoC vs DI vs DL]]
+#### 
+#### 
 ### 逻辑伪代码
 ```text
 应用启动 
@@ -184,9 +180,9 @@ UserService service = ctx.getBean(UserService.class); // 从容器获取
 
 > 课堂对比结论：XML 配置直观、灵活，但过程繁琐、配置项多；注解方式是现代主流。两种方式都会，老项目维护离不开 XML。
 
-#### ![[Java服务端-知识-BASE#比较视角：XML 配置 vs 注解配置]]
-#### ![[Java服务端-知识-BASE#XML bean 配置属性速查]]
-#### ![[Java服务端-知识-BASE#XML 配置头部声明速查]]
+#### 
+#### 
+#### 
 
 **课堂验证链路**（`com.lanou.Test`）：`ClassPathXmlApplicationContext("application.xml")` → `getBean("myperson")` 观察实例化时机（`lazy-init`）→ `init-method` 打印初始化 → 工厂方式 `getBean("sp")` → `FactoryBean` 方式 `getBean("springPerson")` → 构造器注入 `getBean("mydog", Dog.class)`。
 
@@ -207,13 +203,13 @@ UserService service = ctx.getBean(UserService.class); // 从容器获取
   - **通知（Advice）**：具体增强动作，如 `@Before`、`@After`、`@Around`（最强大）。
   - **切点（@Pointcut）**：定义拦截哪些方法（通过表达式匹配）。
 - **动态代理**：有接口时用 **JDK 动态代理**，无接口时用 **CGLIB 字节码增强**。
-#### ![[Java服务端-知识-BASE#AOP 核心术语速查]]
+#### 
 
-#### ![[Java服务端-知识-BASE#比较视角：JDK 动态代理 vs CGLIB]]
+#### 
 
-#### ![[Java服务端-知识-BASE#AOP 通知类型对照表]]
+#### 
 
-#### ![[Java服务端-知识-BASE#AOP 代理生成机制速查]]
+#### 
 
 ### 逻辑伪代码
 ```text
@@ -259,9 +255,9 @@ public class LogAspect {
 
 > 课堂结论：三种写法只是"通知和切点声明在哪"的区别，两两等价可互换。课堂评价：接口式太麻烦 → aspect 式是过渡 → **注解式是主流**。一个项目三套配置（`application-advisor.xml` / `application-aspect.xml` / `application-annotation.xml`），同一 `Main` 按参数切换，输出对照学习。
 
-#### ![[Java服务端-知识-BASE#比较视角：三种 AOP 配置方式]]
+#### 
 
-#### ![[assets/canvas/2026-09-09 Spring AOP 课堂流程图.canvas]]
+#### 
 
 **课堂验证链路**（`com.lanou.Main` + 参数 `advisor` / `aspect` / `annotation`）：同一 `UserService` 依次跑 `logic()`（无返回值）、`logicWithReturn()`（有返回值）、`logicThrow()`（抛异常），三种方式各观察一次：
 
@@ -279,13 +275,13 @@ public class LogAspect {
 > **前置**：本实操的"实验装置"是模块五的 Spring 整合 MyBatis（数据源 + SqlSessionFactory + Mapper 扫描三件套），事务概念本身只依赖模块三 AOP——读不懂配置可先跳模块五的课堂实操再回来。
 > 课堂结论：声明式（XML）写得少但方法名固定，靠切点表达式圈定；注解式逐方法配置但命名灵活（`@Transactional` 标哪算哪）。事务本质是 **AOP 的环绕通知**：方法正常返回走 commit，抛异常走 rollback，回滚与否是业务判断不是技术默认。
 
-#### ![[Java服务端-知识-BASE#声明式事务配置速查]]
+#### 
 
-#### ![[Java服务端-知识-BASE#七大传播特性速查]]
+#### 
 
-#### ![[assets/canvas/2026-09-10 事务注解式改造流程图.canvas]]
+#### 
 
-详见 [[2026-09-10 Spring 声明式事务 课堂笔记整理]]。
+详见 [2026-09-10 Spring 声明式事务 课堂笔记整理](<../课堂笔记/2026-09-10 Spring 声明式事务 课堂笔记整理.md>)。
 
 **课堂验证链路**（`com.lanou.Text` + 参数 `xml` / `anno`）：同一 `addUser`（插入 + 人为抛异常），两种模式各跑一次后查表记录数——
 
@@ -312,7 +308,7 @@ public class LogAspect {
 - **全局单例**：`@Controller` 和 `@Service` 默认单例，避免在实例变量中保存请求状态。
 - **异常处理**：`@RestControllerAdvice` + `@ExceptionHandler` 统一处理业务异常，返回统一格式。
 
-#### ![[Java服务端-知识-BASE#Spring MVC 请求处理链速查]]
+#### 
 
 ### 逻辑伪代码
 ```text
@@ -371,9 +367,9 @@ public class GlobalExceptionHandler {
 > 课堂结论：**声明式和注解式是两个时代的产物**。原生 Servlet 时代，每加一个功能 = 一个新类 + doGet/doPost + 一条 web.xml mapping，最大文件会变成 web.xml；Spring MVC 让一个 DispatcherServlet 接住所有请求再分发；Spring Boot 内嵌 Tomcat + 全注解，连 web.xml 都删掉——**约定大于配置**。
 > 教师强调：MyBatis 和 Spring 熟练度有点低了，**Spring Boot 课后作业要求写 5 遍**，真的非常重要。
 
-#### ![[Java服务端-知识-BASE#Servlet 与 web.xml 最小配置速查]]
+#### 
 
-#### ![[2026-09-11 从 Servlet 到 Spring Boot.canvas]]
+#### 
 
 **演进验证链路**（三个时代各跑一次）：原生 Servlet（UserServlet + web.xml，Tomcat 9 外挂运行，`/user.do` 进 doGet）→ MVC 接管（web.xml 只配 DispatcherServlet + `contextConfigLocation`，`UserController` 用 `@RequestMapping` 分发）→ Boot 项目（myfirstspringboot，`start.spring.io` 生成，勾选 Web/Security/MyBatis/MySQL Driver，`/User/login?username=test&pwd=123` 直达方法，参数按名字自动装配，返回对象自动变 JSON）。
 
@@ -404,7 +400,7 @@ public class GlobalExceptionHandler {
   - **物理分页**：使用 `LIMIT` 语句，性能好，推荐。
   - **逻辑分页**：`RowBounds` 全部查出再截取，不推荐大数据量。
 - **常用插件**：PageHelper（物理分页拦截器）。
-#### ![[Java服务端-知识-BASE#比较视角：物理分页 vs 逻辑分页]]
+#### 
 
 ### 逻辑伪代码
 ```text
@@ -466,7 +462,7 @@ public class UserService {
 
 > 把 MyBatis 的全部对象创建权交给 Spring：数据源、SqlSessionFactory、Mapper 代理都是容器里的 Bean，业务代码只写 Service。
 
-#### ![[Java服务端-知识-BASE#Spring 整合 MyBatis 三步配置（XML 方式）]]
+#### 
 
 **入口代码**（`com.lanou.Main`）：
 ```java
@@ -490,11 +486,11 @@ service.hello();
   - **内嵌 Tomcat**：无需部署 WAR 包，直接运行 Jar。
 - **配置简化**：`application.yml` 替代多个 XML，提供类型安全的属性绑定（`@ConfigurationProperties`）。
 
-#### ![[Java服务端-知识-BASE#比较视角：常见 Spring Starter]]
+#### 
 
-#### ![[Java服务端-知识-BASE#Spring Boot 自动装配条件注解速查]]
+#### 
 
-#### ![[Java服务端-知识-BASE#比较视角：Maven Archetype vs Spring Initializr]]
+#### 
 
 ### 逻辑伪代码
 ```text
@@ -555,7 +551,7 @@ Database
 - **Repository** 只负责对象映射与查询，不包含业务逻辑。
 - **依赖方向必须外向内**：Controller → Service → Repository，禁止反向依赖。
 
-#### ![[Java服务端-知识-BASE#Spring 分层架构职责速查]]
+#### 
 
 **构造器注入优于字段注入**：
 
@@ -576,7 +572,7 @@ public class UserController {
 }
 ```
 
-#### ![[Java服务端-知识-BASE#比较视角：构造器注入 vs 字段注入]]
+#### 
 
 ---
 
@@ -627,7 +623,7 @@ public class GlobalExceptionHandler {
 - 业务异常不需要打印堆栈，系统异常必须记录完整堆栈。
 - 错误码建议用枚举统一管理，避免魔法数字散落。
 
-#### ![[Java服务端-知识-BASE#统一返回契约设计点速查]]
+#### 
 
 ---
 
@@ -700,11 +696,11 @@ management:
   - MVC：`@RestController`、`@RequestMapping`、`@GetMapping`、`@PostMapping`、`@RequestBody`、`@PathVariable`、`@RequestParam`
   - Boot：`@SpringBootApplication`、`@ConditionalOnClass`、`@ConditionalOnMissingBean`、`@ConfigurationProperties`、`@MapperScan`
 
-#### ![[Java服务端-知识-BASE#Java 注解基础速查]]
+#### 
 
-#### ![[Java服务端-知识-BASE#Spring 核心注解速查]]
+#### 
 
-#### ![[Java服务端-知识-BASE#比较视角：声明式配置 vs 注解式配置 vs 约定式配置]]
+#### 
 
 ### 逻辑伪代码
 ```text
@@ -879,7 +875,7 @@ public class UserControllerTest {
 
 ## 课堂练习
 
-- [[Spring Boot 入门练习-llll]]：一个最简三层架构 + 统一返回对象 `RestObject` 的入门项目。
+- [Spring Boot 入门练习-llll](<../项目练习/Spring Boot 入门练习-llll.md>)：一个最简三层架构 + 统一返回对象 `RestObject` 的入门项目。
 
 ---
 
@@ -887,10 +883,10 @@ public class UserControllerTest {
 
 > 上文已将 HTTP/Spring Boot 的核心架构内容整合进主线。如需查看依赖解析、版本避坑与更完整的生产案例，可延伸阅读：
 
-- [[专题复习/Spring Boot 入门项目依赖解析]]
+- [Spring Boot 入门项目依赖解析](<../通用八股/专题复习/Spring Boot 入门项目依赖解析.md>)
 
 ### Gray 2026-08-24 问答索引
 
 | 主题 | 入口 |
 | :--- | :--- |
-| 代码承重墙 | [[2026-08-24 问答主题索引\|Q15 代码承重墙]] |
+| 代码承重墙 | [Q15 代码承重墙](<../通用八股/专题复习/2026-08-24 问答主题索引.md>) |

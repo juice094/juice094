@@ -19,7 +19,7 @@ Java I/O 不是“`File` + `Stream`”的继承树，而是一个**三维正交�
 
 `方向 × 数据单位` 先得到 4 个抽象基类：`InputStream`（字节输入）、`OutputStream`（字节输出）、`Reader`（字符输入）、`Writer`（字符输出）。所有具体类都是在这四个基类之上，按“数据源”或“装饰器”角色派生出来的。
 
-#### ![[IO网络-知识-BASE#I/O 设计空间（方向 × 数据单位）]]
+#### 
 
 - **字节流（Byte Stream）**：处理原始字节（8 bit），适合二进制数据（图片、视频、网络包），不解释编码。
 - **字符流（Char Stream）**：处理 Unicode 字符（16 bit），适合文本。字符流底层仍然要读字节，只是通过 `StreamDecoder` / `StreamEncoder` 按指定字符集（UTF-8、GBK 等）做编解码。
@@ -43,9 +43,7 @@ Java I/O 类名不是单词任意拼接，而是按固定位置组合：
   Writer       = 输出 + 字符
 ```
 
-#### ![[IO网络-知识-BASE#I/O 类名拆解速查]]
-
-![[Week04-1-Java IO 设计空间.canvas]]
+#### 
 
 > 看图记忆：先分清 **方向** 和 **数据单位**，得到 4 个基类；再叠加 **数据源**、**装饰增强**、**桥接转换** 三个角色，就能推导出 `java.io` 中绝大多数类的位置和命名规律。`FilterXxx` 是装饰器基类，`BufferedXxx` 负责缓冲，`DataXxx` 负责基本类型读写，`ObjectXxx` 负责对象序列化，`InputStreamReader` / `OutputStreamWriter` 是字节流与字符流之间的桥梁。
 
@@ -83,7 +81,7 @@ try (BufferedReader br = new BufferedReader(new FileReader("data.txt"))) {
 
 Java 提供了多种将文件内容读入字符串的方式：
 
-#### ![[IO网络-知识-BASE#文件读写方式对比]]
+#### 
 
 **完整代码示例**
 ```java
@@ -142,7 +140,7 @@ public class FileReadWriteDemo {
 
 ### 1.3 字符编码与乱码处理
 
-#### ![[IO网络-知识-BASE#常见字符编码速查]]
+#### 
 
 **最佳实践**：始终显式指定字符集，使用 `StandardCharsets`。
 
@@ -166,7 +164,7 @@ Files.write(path, decoded.getBytes(StandardCharsets.UTF_8));
 
 Java 7 引入 NIO.2（JSR 203），提供现代化文件 API：
 
-#### ![[IO网络-知识-BASE#NIO.2 核心 API 速查]]
+#### 
 
 **常用操作伪代码**
 ```java
@@ -306,13 +304,13 @@ public class InMemoryFileSystemDemo {
 
 ### 1.5 源码分析：`Files.readString` 与 `Files.walk`
 
-#### ![[IO网络-知识-BASE#比较视角：Files.readString vs Files.walk]]
+#### 
 
 ---
 
 ## 模块二：网络操作
 
-> **图表记忆法**：网络协议状态多、时序复杂，建议把几张核心图当成“记忆锚点”。复习时先闭上眼睛回想图的形状，再补文字细节，比纯背诵效率高。详见 [[Map-11 网络协议图表记忆法]]。
+> **图表记忆法**：网络协议状态多、时序复杂，建议把几张核心图当成“记忆锚点”。复习时先闭上眼睛回想图的形状，再补文字细节，比纯背诵效率高。详见 Map-11 网络协议图表记忆法。
 
 ### 2.1 传输层协议设计空间（TCP / UDP）
 
@@ -320,10 +318,8 @@ public class InMemoryFileSystemDemo {
 TCP 用连接、确认重传、滑动窗口、拥塞控制换取可靠有序；
 UDP 放弃这些，换取低延迟和高并发。
 
-#### ![[IO网络-知识-BASE#比较视角：TCP vs UDP]]
+#### 
 > 现代协议往往不进行二选一，通常在 UDP 之上用应用层逻辑（QUIC、KCP、FEC）补偿可靠性。
-
-![[Week04-1-传输层协议选型.canvas]]
 
 **资深视角**：
 - TCP 的**队头阻塞（HOL Blocking）**是原生代价：一个包丢失会阻塞后续所有包。HTTP/2 多路复用、HTTP/3 QUIC 都是解药。
@@ -340,25 +336,19 @@ UDP 放弃这些，换取低延迟和高并发。
 
 #### 2.2.1 三次握手
 
-![[assets/network/tcp-three-way-handshake.png]]
-
 > **看图记忆**：客户端先发 SYN（我要连），服务端回 SYN+ACK（我也能连，收到没），客户端再回 ACK（收到，开始传数据）。
 
 #### 2.2.2 四次挥手
-
-![[assets/network/tcp-four-way-wavehand.png]]
 
 > **看图记忆**：主动关闭方说 FIN（我不发了），对方回 ACK（知道了）；对方也说 FIN（我也不发了），主动方回 ACK（知道了），然后等 2MSL 才彻底关闭。
 
 #### 2.2.3 完整状态机
 
-![[assets/network/tcp-state-machine-v2.png]]
-
 > **看图记忆**：从 CLOSED 出发，客户端走 `SYN_SENT → ESTABLISHED`，服务端走 `LISTEN → SYN_RECEIVED → ESTABLISHED`；关闭时分主动/被动两条路径，重点盯 `CLOSE_WAIT` 和 `TIME_WAIT`。
 
 **状态机关键风险**：
 
-#### ![[IO网络-知识-BASE#TCP 状态机关键风险]]
+#### 
 
 **源码/工具层面**：
 - `ss -antp` 查看各状态连接数与进程。
@@ -378,29 +368,23 @@ UDP 放弃这些，换取低延迟和高并发。
 
 **核心机制**：
 
-#### ![[IO网络-知识-BASE#TCP 拥塞控制阶段速查]]
+#### 
 
 #### 2.3.1 慢启动与拥塞避免
-
-![[assets/network/tcp-congestion-slow-start.png]]
 
 > **看图记忆**：`cwnd` 从 1 开始指数爬升，到 `ssthresh` 后改线性增长。形状像“先陡坡后缓坡”。
 
 #### 2.3.2 超时重传
 
-![[assets/network/tcp-congestion-timeout-retransmit.png]]
-
 > **看图记忆**：RTO 超时说明网络真的拥塞了，`ssthresh` 砍半，`cwnd` 直接掉到 1，重新慢启动。
 
 #### 2.3.3 快速重传与快速恢复
-
-![[assets/network/tcp-congestion-fast-recovery.png]]
 
 > **看图记忆**：收到 3 个重复 ACK 说明只是个别包丢了，没必要等 RTO。立刻重传丢失包，`cwnd` 砍半后继续线性增长，避免窗口崩塌。
 
 **算法演进**：
 
-#### ![[IO网络-知识-BASE#TCP 拥塞控制算法演进]]
+#### 
 
 **生产注意**：
 - 高 BDP 网络（如 10Gbps × 100ms）必须开启 TCP Window Scale、Timestamps、SACK。
@@ -414,7 +398,7 @@ TCP 编程本质上是**服务端被动等待连接**与**客户端主动发起�
 
 #### 2.4.1 服务端 vs 客户端对比
 
-#### ![[IO网络-知识-BASE#比较视角：TCP 服务端 vs 客户端]]
+#### 
 
 #### 2.4.2 伪代码
 
@@ -449,9 +433,9 @@ System.out.println(in.readLine());
 
 一个 TCP 连接建立后，数据是双向流动的。常见协同模式：
 
-#### ![[IO网络-知识-BASE#TCP 读/写线程协同模型]]
+#### 
 
-#### ![[IO网络-知识-BASE#比较视角：BIO vs NIO vs AIO]]
+#### 
 
 **生产注意**：
 - 必须显式设置 `connectTimeout` 和 `soTimeout`，防止慢客户端拖死线程。
@@ -466,7 +450,7 @@ System.out.println(in.readLine());
 
 `week4/day-4-4` 把 TCP 连接的读、写拆成两个独立 `Runnable`，避免一问一答阻塞。
 
-#### ![[IO网络-知识-BASE#TCP 回显练习代码映射]]
+#### 
 
 > 注意：类名拼写为 `ReadThead` / `WriterThead`（源码笔误），实际语义是 Thread。生产上建议用 `try-with-resources` 关闭 `Scanner` / `PrintWriter`，并处理连接断开异常。
 
@@ -478,7 +462,7 @@ UDP 没有服务端/客户端的严格区分，只有**接收端**（绑定端�
 
 #### 2.5.1 接收端 vs 发送端对比
 
-#### ![[IO网络-知识-BASE#比较视角：UDP 接收端 vs 发送端]]
+#### 
 
 #### 2.5.2 代码示例
 
@@ -508,7 +492,7 @@ socket.send(packet);
 - **粘包**：TCP 流式传输，多个小包被合并成一个包发送。
 - **拆包**：一个大数据包被拆成多个小包发送。
 
-#### ![[IO网络-知识-BASE#粘包/拆包解决方案]]
+#### 
 
 **生产建议**：无论使用 JSON 还是 Protobuf，消息头都应包含长度字段和版本号，为协议升级留余地。
 
@@ -516,7 +500,7 @@ socket.send(packet);
 
 ## 考前速查：I/O 与网络
 
-#### ![[IO网络-知识-BASE#I/O 与网络考前速查]]
+#### 
 
 > **考前口诀**：字节字符看后缀，节点处理分角色；三次握手四次挥，TIME_WAIT 等 2MSL；粘包拆包长度头，UDP 无连最省事。
 
@@ -524,6 +508,6 @@ socket.send(packet);
 
 ## 比较视角与速查总表（Week-04 I/O 与网络）
 
-#### ![[IO网络-知识-BASE#比较视角与速查总表（I/O 与网络）]]
+#### 
 
 > **Week-04 口诀**：字节二进制字符文，BIO 阻塞 NIO 复用 AIO 异步；HTTP 明文 HTTPS 加密；URI 标识 URL 定位。

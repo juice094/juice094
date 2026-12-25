@@ -29,17 +29,15 @@ mastered: false
 
 > 记忆法：六状态 = 六个字"生就阻等时死"，像"增删改查"一样成组记；每个状态配一个动作（start/sleep/wait/park），动作记住状态就记住了。
 
-> **学习建议**：本模块到模块五的内容，建议先看总览地图 [[Map-03 Java 并发核心知识体系]]，建立分层框架后再读细节。
+> **学习建议**：本模块到模块五的内容，建议先看总览地图 Map-03 Java 并发核心知识体系，建立分层框架后再读细节。
 
 ### 3.0 Java 并发体系架构图
-
-![[Week05-3-Java 并发体系.canvas]]
 
 > **分层记忆口诀**：先会创线程，再会锁同步；JUC 工具做协调，并发容器管数据，线程池里复用线程。
 
 ### 3.1 进程与线程概念
 
-#### ![[Java并发知识-BASE#比较视角：进程 vs 线程]]
+#### 
 
 > **关系**：进程包含多个线程，线程是进程内的执行流。
 
@@ -55,7 +53,7 @@ mastered: false
 
 ### 3.2 Java 中创建线程的方式
 
-#### ![[Java并发知识-BASE#比较视角：线程创建方式]]
+#### 
 
 **代码示例**  
 ```java
@@ -129,11 +127,9 @@ public final void join() throws InterruptedException { join(0); }
 
 ### 3.3 线程状态迁移大表
 
-#### ![[Java并发知识-BASE#线程 6 态迁移总表]]
+#### 
 
 **状态流转图（Mermaid）**
-
-![[java线程生命周期图.png]]
 
 > **核心区分**：BLOCKED 是**被动**抢锁失败；WAITING/TIMED_WAITING 是**主动**放弃 CPU 等条件。
 
@@ -173,7 +169,7 @@ public class StateDemo {
 
 #### 3.3.1 面试高频坑点
 
-#### ![[Java并发知识-BASE#比较视角：sleep vs wait vs yield vs join]]
+#### 
 
 ---
 
@@ -226,7 +222,7 @@ try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
 
 ### 3.5 线程、虚拟线程与协程的对比
 
-#### ![[Java并发知识-BASE#比较视角：线程 vs 虚拟线程 vs 协程]]
+#### 
 
 - **CPU 轮转**：操作系统通过时钟中断分时复用，线程按时间片轮流执行，表现为“静默心跳”。
 - **同步线程 vs 异步线程**：多个线程若需要协调共享资源，称为**同步**（实现难度高）；相互之间不干扰的线程称为**异步**。
@@ -247,7 +243,7 @@ try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
 
 判断两个线程是否互相干扰，关键看它们是否**共享可变状态**，而不是看输出是否交错或时间戳是否相同。
 
-#### ![[Java并发知识-BASE#常见并发问题速查]]
+#### 
 
 > **一句话**：输出乱 ≠ 干扰；时间戳相同 ≠ 干扰；**共享可变状态 + 无同步 = 干扰**。
 
@@ -256,13 +252,13 @@ try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
 
 ### 4.1 同步/异步、并发/并行
 
-#### ![[Java并发知识-BASE#比较视角：同步 vs 异步 vs 并发 vs 并行]]
+#### 
 
 ---
 
 ### 4.2 同步机制对比大表
 
-#### ![[Java并发知识-BASE#比较视角：synchronized vs ReentrantLock]]
+#### 
 
 > **选型口诀**：简单同步用 synchronized，高级需求用 ReentrantLock，协作等待用 wait/notify，单纯延时用 sleep。
 
@@ -322,26 +318,25 @@ if (lock.tryLock(1, TimeUnit.SECONDS)) {
 
 #### 4.2.3 `wait/notify` 与 `sleep` 的核心区别
 
-#### ![[Java并发知识-BASE#比较视角：sleep vs wait vs yield vs join]]
+#### 
 
 > 注意：`wait()` / `notify()` 必须在同步块内调用，否则抛出 `IllegalMonitorStateException`。
 
 #### 笔试深挖：wait / notify / sleep / yield / join 对比
 
-#### ![[Java并发知识-BASE#比较视角：sleep vs wait vs yield vs join]]
+#### 
 
 > `wait/notify` 必须在 `synchronized` 块/方法内调用，否则抛 `IllegalMonitorStateException`。
 
 ### 4.3 并发核心概念速查大表
 
-#### ![[Java并发知识-BASE#高频比较视角面试题速查]]
+#### 
 
 > **速背口诀**：进程管资源，线程管调度；并发交替跑，并行同时跑；sleep 抱锁睡，wait 放锁等；BLOCKED 门外等，WAITING 门内等。
 
 ### 4.4 生产中的常见并发问题
 
-#### ![[Java并发知识-BASE#常见并发问题速查]]
-
+#### 
 
 ### 4.5 day-4-4 `synchronized` 锁对象代码映射
 
@@ -359,15 +354,15 @@ if (lock.tryLock(1, TimeUnit.SECONDS)) {
 
 ### 4.6 笔试深挖：死锁四条件与避免
 
-#### ![[Java并发知识-BASE#死锁四条件与破坏]]
+#### 
 
 ### 4.7 笔试深挖：ThreadLocal 内存泄漏
 
-#### ![[Java并发知识-BASE#ThreadLocal 内存泄漏]]
+#### 
 
 ### 4.8 笔试深挖：volatile 能保证什么？不能保证什么？
 
-#### ![[Java并发知识-BASE#比较视角：volatile vs synchronized]]
+#### 
 
 ---
 
@@ -375,7 +370,7 @@ if (lock.tryLock(1, TimeUnit.SECONDS)) {
 
 ### 5.1 线程池核心参数与拒绝策略
 
-#### ![[Java并发知识-BASE#考前速查主表]]
+#### 
 
 > 线程池核心参数：corePoolSize / maximumPoolSize / keepAliveTime / workQueue / threadFactory / handler
 > 拒绝策略：AbortPolicy（抛异常）、DiscardPolicy（静默丢弃）、DiscardOldestPolicy（丢弃最老）、CallerRunsPolicy（提交线程自己执行）
@@ -384,9 +379,9 @@ if (lock.tryLock(1, TimeUnit.SECONDS)) {
 
 ## 考前速查：并发基础
 
-#### ![[Java并发知识-BASE#考前速查主表]]
+#### 
 
-#### ![[Java并发知识-BASE#高频比较视角面试题速查]]
+#### 
 
 > **考前口诀**：创建线程 Runnable，状态六态要分清；sleep 抱锁 wait 放锁，synchronized 锁对象；简单同步关键字，高级需求 ReentrantLock；死锁按序加锁，volatile 不保原子，ThreadLocal 用完 remove。
 
@@ -403,13 +398,13 @@ if (lock.tryLock(1, TimeUnit.SECONDS)) {
 
 ### synchronized vs ReentrantLock（背诵表）
 
-#### ![[Java并发知识-BASE#比较视角：synchronized vs ReentrantLock]]
+#### 
 
 > 口诀：**字节自动可重入，代码手动可公平**。
 
 ### 锁的分类全景
 
-#### ![[Java并发知识-BASE#锁的分类全景]]
+#### 
 
 > 口诀：**公平防饿低吞吐，非公平高吞吐可能饿**。
 
@@ -440,7 +435,7 @@ if (lock.tryLock(1, TimeUnit.SECONDS)) {
 
 ### JUC 工具速查
 
-#### ![[Java并发知识-BASE#JUC 工具选型总表]]
+#### 
 
 ### 待确认点
 
@@ -452,6 +447,6 @@ if (lock.tryLock(1, TimeUnit.SECONDS)) {
 
 | 主题 | 入口 |
 | :--- | :--- |
-| 死锁条件与解决 | [[2026-08-24 问答主题索引\|Q5/Q6 死锁]] |
+| 死锁条件与解决 | [Q5/Q6 死锁](<../通用八股/专题复习/2026-08-24 问答主题索引.md>) |
 
 ---

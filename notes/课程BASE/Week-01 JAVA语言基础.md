@@ -13,7 +13,7 @@ mastered:
 
 ### 1.1 计算机核心组成
 
-#### ![[Java基础-知识-BASE#计算机核心组成]]
+#### 
 
 **字节单位换算**
 ```
@@ -47,7 +47,7 @@ JDK = JRE + 开发工具
 JRE = JVM + 核心类库
 ```
 
-#### ![[Java基础-知识-BASE#比较视角：JDK vs JRE vs JVM]]
+#### 
 
 ---
 
@@ -75,7 +75,7 @@ JRE = JVM + 核心类库
 - **解释型**（Python/JS）：逐行翻译执行，慢但跨平台。
 - **Java**：先编译成字节码（平台无关），再由 JVM 解释/JIT 编译 —— “一次编译，到处运行”。
 
-#### ![[Java基础-知识-BASE#JVM 内存区域]]
+#### 
 
 ---
 
@@ -153,10 +153,9 @@ public class IdentifierDemo {
 
 Java 基本数据类型按**数据类别**可划分为 4 类：整数型、浮点型、字符型、布尔型。每类内部再按**占用字节数**和**表示范围**分层。选型时核心维度是：**取值范围** 和 **内存占用**——在满足范围的前提下选最小类型，节省内存；涉及小数时优先 `double`（默认），需要精度控制时用 `BigDecimal`。
 
-#### ![[Java基础-知识-BASE#基本数据类型速查]]
+#### 
 
 #### 基本数据类型体系图
-![[Week01-Java 基本数据类型.canvas]]
 
 > 💡 记忆口诀：**byte-short-int-long，float-double-char-boolean**（4整2浮1字1布）
 
@@ -264,7 +263,7 @@ public class TypeCastDemo {
 
 ### 4.1 算术运算符
 
-#### ![[Java基础-知识-BASE#运算符速查]]
+#### 
 
 **伪代码**（整数除法与取余）
 ```
@@ -285,7 +284,7 @@ System.out.println(5 / 2.0); // 2.5（有浮点数参与）
 
 ### 4.2 位运算符（高频面试）
 
-#### ![[Java基础-知识-BASE#运算符速查]]
+#### 
 
 **伪代码**（位运算演示）
 ```
@@ -315,7 +314,7 @@ System.out.println(-8 >>> 2); // 1073741822
 
 ### 4.3 关系运算符与逻辑运算符
 
-#### ![[Java基础-知识-BASE#运算符速查]]
+#### 
 
 **伪代码**（逻辑短路）
 ```
@@ -341,7 +340,7 @@ System.out.println(i);      // 0
 
 ### 4.4 特殊运算符
 
-#### ![[Java基础-知识-BASE#运算符速查]]
+#### 
 
 **代码示例**
 ```java
@@ -441,7 +440,7 @@ switch (day) {
 
 ### 5.3 循环结构（for / while / do-while）
 
-#### ![[Java基础-知识-BASE#流程控制结构速查]]
+#### 
 
 **伪代码**（打印1~10的奇数）
 ```
@@ -477,7 +476,7 @@ do {
 
 ### 5.4 跳转关键字（break / continue / label）
 
-#### ![[Java基础-知识-BASE#流程控制结构速查]]
+#### 
 
 **代码示例**（break & continue）
 ```java
@@ -634,7 +633,7 @@ System.out.println(s1.equals(s2)); // true
 
 ### 7.2 String 常用方法
 
-#### ![[Java基础-知识-BASE#String 常用方法速查]]
+#### 
 
 **代码示例**
 ```java
@@ -651,7 +650,7 @@ System.out.println(String.valueOf(3.14));   // "3.14"
 
 ### 7.3 StringBuilder 与 StringBuffer
 
-#### ![[Java基础-知识-BASE#比较视角：String vs StringBuilder vs StringBuffer]]
+#### 
 
 **伪代码**（使用 StringBuilder 拼接）
 ```
@@ -1012,7 +1011,7 @@ public class Wuziqi {
 
 ### 1. 基本数据类型（4 类 8 种）
 
-#### ![[Java基础-知识-BASE#基本数据类型速查]]
+#### 
 
 ### 2. 自动类型转换方向
 
@@ -1031,7 +1030,7 @@ byte / short / char → int → long → float → double
 
 ### 4. String 创建方式对比
 
-#### ![[Java基础-知识-BASE#String 深度考点速查]]
+#### 
 
 ### 5. 重载（Overload）判定标准
 
@@ -1040,7 +1039,7 @@ byte / short / char → int → long → float → double
 
 ### 6. 常见编译错误 vs 运行异常
 
-#### ![[Java基础-知识-BASE#常见异常与错误速查]]
+#### 
 
 ### 7. 面试高频一句话
 
@@ -1053,7 +1052,7 @@ byte / short / char → int → long → float → double
 
 ### 8. 数组与字符串的算法应用（速查）
 
-#### ![[Java基础-知识-BASE#数组与字符串算法速查]]
+#### 
 
 ---
 
@@ -1108,7 +1107,7 @@ byte / short / char → int → long → float → double
 
 ## 比较视角与速查总表（Java 基础）
 
-#### ![[Java基础-知识-BASE#比较视角与速查总表（Java 基础）]]
+#### 
 
 ---
 

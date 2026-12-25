@@ -1,7 +1,7 @@
 # STAR 素材提取提示词（本仓适配版）
 
 > _provenance_: 宿提供模板 · AI 适配 2026-12-04 · 用法：把「输入」段替换为具体项目材料后喂给提取 agent。
-> 与原版差异：①模块级 README 在本仓多为**模块文档/施工记录/crate README**（devbase 的 crate README 目前是 stub）；②数字过**三源门禁**（API/实测/肉眼），README 手写值只作线索；③个人项目无用户量，「业务价值」改**工程/自用价值**，禁编用户数字；④产出落 `agent/drafts/`，不进 `handwritten/`。
+> 与原版差异：①模块级 README 在本仓多为**模块文档/施工记录/crate README**（devbase 的 crate README 目前是 stub）；②数字过**三源门禁**（API/实测/肉眼），README 手写值只作线索；③个人项目无用户量，「业务价值」改**工程/自用价值**，禁编用户数字；④过程素材先落 `agent/drafts/`，定稿由 AI 直接整理写入 `handwritten/`。
 
 ```text
 你是一个"简历 STAR 素材提取 Agent"。从【项目级 README/文档】和【模块级 README/文档】提取可验证材料，生成简历项目经历素材。不要编造，不要用空泛话术补空。

@@ -9,8 +9,6 @@ source: 手写笔记/2026-09-09 手写笔记.md（42 张课堂截图转写整理
 
 ## 课堂流程图 Canvas
 
-![[assets/canvas/2026-09-09 Spring AOP 课堂流程图.canvas]]
-
 > 原始材料：`2026-09-09 手写笔记`（已归档 .archive/手写笔记/）（42 张课堂截图，本文已全部转写为文字/代码，图片可不再翻阅）。
 > 课堂项目：`week8/spring-aop-test`，目标类 `com.lanou.service.UserService`。
 

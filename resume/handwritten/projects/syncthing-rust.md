@@ -1,35 +1,33 @@
 ---
 project: syncthing-rust
-period: 2026.04 — 2026.11
+period: 2026.04 — 2026.12
 repo: https://github.com/juice094/syncthing-rust
-status: 在役维护
-governance: 正文宿写；事实区 AI 辅助维护
+status: 系统/协议专项替换项（公开仓）
+governance: 正文 AI 直接维护，宿口径终审
 ---
 
-# syncthing-rust — P2P 文件同步工具
+# syncthing-rust 高性能点对点文件同步系统
 
-## 已核验事实（引用前核对日期）
+## 已核验事实
 
 | 事实 | 值 | 来源 | 核验日期 |
 |:---|:---|:---|:---|
-| 版本 / star / commits | v3.0.5 · 9 star · 442 commits | GitHub API | 2026-12-04 |
-| workspace 结构 | 13 crate（8 库 + 5 二进制） | 口径裁定（13=8+5） | 2026-12-04 |
-| Windows 单二进制 | ~16 MB（16,043,008 B） | releases API 资产 | 2026-12-04 |
+| 版本 | v3.0.5 | release tag 与 S5 记录 | 2026-12-24 |
+| workspace 结构 | 15 个 workspace 成员（10 个库 crate + 5 个二进制 crate） | 增量核对实测 | 2026-12-24 |
+| 测试规模 | 472 项单元、集成、协议线兼容、端到端与文档测试通过（含 5 项实网/UDP 忽略） | 本机离线复跑 | 2026-12-24 |
+| 架构决策记录 | 26 篇 ADR | 仓库 ADR 目录 | 2026-12-24 |
+| 协议互通 | 与 Go Syncthing v2.1.1 节点完成双向同步互通验证（历史实测未重跑） | S5 记录 | 2026-12-24 |
 
-注意：「2025.11 开始」不可验证（建仓 2026-04-15），不要用；旧 12/13MB 体积口径已废。
+> 口径更新（2026-12-24 复核）：「15」= 15 个 workspace 成员（10 库 crate + 5 二进制 crate），`crates/` 目录恒为 10；旧手写「13 crate / 442 commits / 16MB 二进制」等未复核口径停用。72h 长稳、公网 STUN/Relay、QUIC、Web GUI 未验证不写。
 
-## 正文（宿写）
+## 定稿正文
 
-> 素材：`../../agent/findings/syncthing-rust.md`、`../../agent/drafts/projects/syncthing-rust.md`。
+个人独立设计与维护，协议规范与行为语义对齐开源 Syncthing（Go 实现），非官方团队产出 · 2026.04–2026.12 · https://github.com/juice094/syncthing-rust
 
-### 背景
+`Rust · Tokio · rustls · Protobuf · LZ4 · sled · Axum · Rayon · Argon2id/AES-GCM/SIV`
 
-（待写）
-
-### 我的角色与行动
-
-（待写）
-
-### 结果与证据
-
-（待写）
+- 确立 15 个 workspace 成员（10 个库 crate 与 5 个二进制 crate）的单向依赖红线，以 trait 解耦服务层与底层连接存储，沉淀 26 篇架构决策记录；实现 MCP 智能体桥接，将标准输入输出协议转换为本地 REST 调用。
+- 在协议握手前引入基于设备标识的双向拨号竞争裁决与确定性退让，配合锁内计算动作、锁外执行关闭的并发模型，解决双端同时建连导致的会话分裂。
+- 针对离线并发修改与异常节点批量删除风险，以版本向量构造确定性冲突仲裁并对文本执行三路合并，在索引侧拦截异常删除比例、拉取侧执行单轮删除配额，配合软删除隔离防止误删扩散。
+- 从零实现兼容 Go Syncthing 的二进制同步协议栈与块级增量引擎，以自签名证书指纹派生设备标识，按文件大小动态划分块粒度并将并行哈希与磁盘读写线程池隔离。
+- 本机离线运行仓库 472 项单元、集成、协议线兼容、端到端与文档测试全部通过。

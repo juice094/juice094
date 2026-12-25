@@ -317,4 +317,3 @@ sequenceDiagram
 不重：msgId 去重 + 唯一索引 + 状态机，且与业务同事务
 支付：验签 → 幂等 → 处理 → 返回 success，重复回调也必须回 success
 ```
-

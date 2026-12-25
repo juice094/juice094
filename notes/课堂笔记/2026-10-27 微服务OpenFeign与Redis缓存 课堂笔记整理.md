@@ -10,8 +10,6 @@ tags:
 > 原始材料：`2026-10-27.md` AI 会话导出（已归档 `.archive/AI 会话/`，仅原始原料不作复习材料）+ 9 张课程截图（13 张去重后，清单见文末，转写后已删）。
 > 本日主线：**上午——apifox → gateway → nacos → auth / baodan 组网，OpenFeign 调用链现场演示：Map 传参载体、请求头与 Cookie 透传验证、返回值构造（代码四个版本演进）；下午——Redis 缓存穿透 / 击穿 / 雪崩的防御体系（布隆过滤器、分布式锁、逻辑过期、缓存预热、服务降级）+ 分布式锁与线程状态回顾**。
 
-![[2026-10-27 微服务OpenFeign与Redis缓存 课堂笔记.canvas]]
-
 ## 一、面试入口
 
 1. 为什么说 OpenFeign"是个接口"却能发 HTTP 请求？调用 `client.getMemberId(map)` 之后底层发生了什么？
@@ -208,11 +206,11 @@ v4 相对 v1 的四处演进：`@Autowired` 字段注入 → `final` + **构造�
 2. **跨服务强转自定义类型必炸**：JSON 进 `@RequestBody Map` 后 `map.get("user")` 是 `LinkedHashMap`，直接 `(Member)` 强转失败；正解是 `JSON.parseObject(JSON.toJSONString(x), Member.class)` 二次序列化转换（v4 定型）。
 3. **Feign 传对象漏 `@RequestBody`**：调用不报错但对面收全空——传对象必须 `@RequestBody`；GET 传对象必须 `@SpringQueryMap`。
 4. **同名 Feign 接口 Bean 冲突**：两个 `@FeignClient(name="micro-auth")` → 启动报 `The bean 'micro-auth.FeignClientSpecification' could not be registered`；同一微服务只能有一个 Feign 接口，方法合并。
-5. **Feign 默认超时极短（约 1 秒）**：网络波动即 `Read timed out`，生产必配 `connectTimeout/readTimeout=5000`（详见 [[微服务-Nacos与OpenFeign通讯实战]] §五）。
+5. **Feign 默认超时极短（约 1 秒）**：网络波动即 `Read timed out`，生产必配 `connectTimeout/readTimeout=5000`（详见 [微服务-Nacos与OpenFeign通讯实战](<../通用八股/专题复习/微服务-Nacos与OpenFeign通讯实战.md>) §五）。
 
 ## 七、Redis 缓存三大经典问题（下午·课堂口径）
 
-> 详细防御体系（代码+监控指标+应急预案）见专题 [[Redis缓存三大经典问题：穿透、击穿、雪崩的防御体系与实践方案]]；提纲级口径见 [[Redis 面试专题]]。
+> 详细防御体系（代码+监控指标+应急预案）见专题 [Redis缓存三大经典问题：穿透、击穿、雪崩的防御体系与实践方案](<../通用八股/专题复习/Redis缓存三大经典问题：穿透、击穿、雪崩的防御体系与实践方案.md>)；提纲级口径见 [Redis 面试专题](<../通用八股/专题复习/Redis 面试专题.md>)。
 
 课堂定义三连（所有场景题都是从实际生活的体系中得来的）：
 
@@ -293,10 +291,10 @@ public class Singleton {
 ## 八、课堂作业与遗留
 
 - 三服务组网自跑一遍：写网关注册网关 → 写保单注册保单实现 OpenFeign 找 auth → 网关到保单数据联通（apifox 全链路验证 Authorization/Cookie 透传）。
-- Feign 接口规范练习：无参 GET / `@PathVariable` 路径参数 / `@RequestBody` 对象三形态各写一遍（规范骨架见 [[微服务-Nacos与OpenFeign通讯实战]] §二）。
+- Feign 接口规范练习：无参 GET / `@PathVariable` 路径参数 / `@RequestBody` 对象三形态各写一遍（规范骨架见 [微服务-Nacos与OpenFeign通讯实战](<../通用八股/专题复习/微服务-Nacos与OpenFeign通讯实战.md>) §二）。
 - 进阶：超时配置 5000、Feign debug 日志、`micro-api` 模块抽取接口与 DTO、Sentinel fallback 兜底（同专题 §五）。
 - 遗留：110123 图中 `99999999L` 有一位被鼠标指针压住，按可见笔画读为 8 个 9，不排除 9 个 [?]；v2 版 IDE 红色报错文案未 capture [?]。
-- 承接：微服务后续模块（分布式事务、消息中间件、韧性治理）见 [[Week-10 JAVA微服务]] 模块四/六/七。
+- 承接：微服务后续模块（分布式事务、消息中间件、韧性治理）见 [Week-10 JAVA微服务](<../课程BASE/Week-10 JAVA微服务.md>) 模块四/六/七。
 
 ## 附：截图清单（13 张 → 9 张唯一，转写后已删）
 

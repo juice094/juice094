@@ -9,7 +9,7 @@ mastered:
 ---
 > **整合说明**：本笔记融合了《数据库基本操作》《事务》《底层理论》及《Week-4 数据库基础》的全部核心内容，按 **“环境→SQL→索引→事务→底层调优→Java集成→架构扩展”** 七大模块重组。每个模块严格遵循 **知识点脑图→核心表/伪代码→代码示例→底层源码原理** 的闭环结构，便于对抗遗忘。
 >
-> **比较视角与核心表**已抽离到独立文件：[[SQL数据库知识-BASE]]，本文件通过 `![[...#章节]]` 嵌入引用，便于统一维护和背诵迭代。
+> **比较视角与核心表**已抽离到独立文件：SQL数据库知识-BASE，本文件通过 `![[...#章节]]` 嵌入引用，便于统一维护和背诵迭代。
 ---
 ## 模块总览（记忆路线）
 
@@ -87,15 +87,15 @@ rename table `product` to `tb_product`;
   - `char(n)` 定长，不足补空格，适合固定长度（如性别、状态）。  
   - `varchar(n)` 变长，额外 1~2 字节记录长度，节省空间。
 
-### ![[SQL数据库知识-BASE#比较视角：InnoDB vs MyISAM]]
-###  ![[SQL数据库知识-BASE#比较视角：CHAR vs VARCHAR]]
+### 
+###  
 
-#### ![[SQL数据库知识-BASE#比较视角：DATETIME vs TIMESTAMP]]
-#### ![[SQL数据库知识-BASE#比较视角：NULL vs 空字符串 '']]
-#### ![[SQL数据库知识-BASE#数据库范式速查]]
-#### ![[SQL数据库知识-BASE#数据库设计军规：多对多关系表]]
+#### 
+#### 
+#### 
+#### 
 ## 模块二：SQL 数据操作与复杂查询（DML & DQL）
-#### ![[SQL数据库知识-BASE#SQL 语句分类]]
+#### 
 
 ### 知识点脑图
 - **DML（增删改）**  
@@ -181,16 +181,14 @@ explain select * from user_profile where university = '复旦大学';
 -- 关注 type（all/索引级别）、key（使用索引）、rows（扫描行数）、Extra
 ```
 
-#### ![[SQL数据库知识-BASE#比较视角：HAVING vs WHERE]]
+#### 
 
-#### ![[SQL数据库知识-BASE#比较视角：count(*) vs count(1) vs count(列)]]
+#### 
 
-#### ![[SQL数据库知识-BASE#比较视角：DROP vs TRUNCATE vs DELETE]]
+#### 
 #### JOIN 类型韦恩记忆图
 
-![[Week06-JOIN 类型.canvas]]
-
-#### ![[SQL数据库知识-BASE#JOIN 类型]]
+#### 
 
 #### SQL 执行顺序口诀
 
@@ -202,10 +200,8 @@ from → where → group by → having → select → order by → limit
 
 #### SQL 执行顺序流程图
 
-![[Week06-SQL 执行顺序.canvas]]
-
 > **看图记忆**：箭头方向就是 MySQL 真正执行的顺序；`select` 别名在 `order by` 中才能用，因为 `order by` 比 `select` 后执行。
-#### ![[SQL数据库知识-BASE#SQL 条件过滤与运算符总表]]
+#### 
 
 ```sql
 -- and / or 混合时注意括号
@@ -257,11 +253,11 @@ from us_housing_units;
 
 索引不是“越多越好”的附属物，而是按**唯一性**、**存储方式**、**列数**、**查询模式** 四个维度做出的设计选择。不同维度组合决定了索引是聚簇还是非聚簇、是否需要回表、是否能覆盖查询。
 
-#### ![[SQL数据库知识-BASE#索引体系与查询优化总表]]
+#### 
 
 > 总表已覆盖：索引分类、B+树原理、聚簇/非聚簇/覆盖索引、失效场景、EXPLAIN 字段、索引下推。
 
-#### ![[Week06-索引设计空间.canvas]]
+#### 
 
 > 看图记忆：索引方案—— 是否唯一 / 是否聚簇 / 单列-多列 / 查等值-范围-排序-全文
 
@@ -332,7 +328,7 @@ where first_name='Matt' or last_name like 'Penn%' \G;
 -- type: all
 ```
 
-#### ![[SQL数据库知识-BASE#7. 索引下推（ICP）机制]]
+#### 
 
 #### 索引合并优化
 
@@ -353,16 +349,16 @@ select * from tbl_name where key1 = 10 or key2 = 20;
 
 事务设计由**一致性目标**、**隔离级别**、**并发问题**、**实现机制** 四个维度共同决定。隔离级别越高，并发性能越低；ACID 中的原子性、持久性、隔离性分别由 undo log、redo log、MVCC+锁 保证，一致性则是最终目标。
 
-#### ![[SQL数据库知识-BASE#事务与并发控制总表]]
+#### 
 
 > 总表已覆盖：ACID 实现、隔离级别矩阵、并发问题、锁体系、S/X 锁、当前读/快照读、乐观锁/悲观锁、MVCC 隐藏字段、ReadView、RR 下幻读解决。
 
-#### ![[Week06-事务设计空间.canvas]]
+#### 
 > 看图记忆：事务是“目标 → 隔离级别 → 并发问题 → 实现机制”四层设计。日常选型重点是 RC 与 RR：RC 每次读生成新 readView，RR 事务内复用 readView。
 
 #### 隔离级别课堂实操速查（手写笔记 2026-08-27 整理）
 
-#### ![[SQL数据库知识-BASE#隔离级别课堂实操速查]]
+#### 
 
 #### 悲观锁与乐观锁示例
 
@@ -395,7 +391,7 @@ unlock tables;
 
 ##### 现象解释
 
-#### ![[SQL数据库知识-BASE#表级锁实操现象解释]]
+#### 
 
 #### 表级锁的升级规则（手写笔记 2026-08-27 补充）
 
@@ -470,15 +466,13 @@ else -> 可见（已提交）
 
 #### readView 可见性判断流程图
 
-![[assets/canvas/Week06-ReadView 可见性.canvas]]
-
 > **看图记忆**：先比最小边界，再比最大边界，中间看是否在活跃列表；不可见就沿 undo 链回退。
 
 #### RC vs RR 的 readView 差异
 
-#### ![[SQL数据库知识-BASE#10. RC vs RR 的 ReadView 差异]]
+#### 
 
-#### ![[SQL数据库知识-BASE#11. RR 下幻读解决]]
+#### 
 
 #### 间隙锁（Gap Lock）课堂示例
 
@@ -526,38 +520,29 @@ insert into tb_user (id, account, pwd) values (13, 'liguo', '999999');
 
 #### 1. MySQL 整体架构
 
-![[Week06-MySQL 架构.canvas]]
-
 #### 2. 存储结构：从逻辑到物理
 
-![[Week06-存储结构层级.canvas]]
-
-#### ![[SQL数据库知识-BASE#存储结构层级]]
+#### 
 
 #### 3. SQL select 执行流程
 
-![[Week06-select 执行时序.canvas]]
-
 #### 4. 事务与日志
 
-![[Week06-事务与日志.canvas]]
+#### 
 
-#### ![[SQL数据库知识-BASE#日志三兄弟]]
-
-#### ![[SQL数据库知识-BASE#两阶段提交（2PC）机制]]
+#### 
 
 #### 5. MVCC 快照读原理
 
-![[Week06-MVCC 快照读.canvas]]
- #### 6. Buffer Pool 内存管理![[Week06-Buffer Pool.canvas]]
+ #### 6. Buffer Pool 内存管理
 
 #### 7. 常见 SQL 性能瓶颈根因定位
 
-#### ![[SQL数据库知识-BASE#常见 SQL 性能瓶颈根因定位]]
+#### 
 
 #### 8. 核心术语一句话解释
 
-#### ![[SQL数据库知识-BASE#核心术语一句话解释]]
+#### 
 
 ### 逻辑伪代码（SQL 执行流程）
 ```text
@@ -672,7 +657,7 @@ public class JdbcDemo {
 
 #### 操练项目完整代码
 
-完整 JDBC/MyBatis 操练代码见：[[Week-06 JDBC-MyBatis 操练代码]]
+完整 JDBC/MyBatis 操练代码见：[Week-06 JDBC-MyBatis 操练代码](<../项目练习/Week-06 JDBC-MyBatis 操练代码.md>)
 
 ### 底层源码原理（PreparedStatement 预编译 & 批处理）
 - 当 `useServerPrepStmts=true` 时，驱动发送 `COM_STMT_PREPARE`，服务端生成 `stmt->sql` 并缓存。  
@@ -680,8 +665,6 @@ public class JdbcDemo {
 - **批处理优化**：`rewriteBatchedStatements=true` 时，`executeBatch()` 将多条 `insert` 合并为一条 `insert into ... values (...),(...)`，减少网络往返，性能大幅提升。
 
 #### JDBC 生命周期时序图
-
-![[Week06-JDBC 生命周期.canvas]]
 
 > **看图记忆**：驱动 → 建连 → 预编译 → 填参 → 执行 → 处理 → 关闭；`PreparedStatement` 把参数和 SQL 结构分离，防止注入。
 
@@ -691,7 +674,7 @@ public class JdbcDemo {
 
 连接池的核心思想：**启动时创建固定数量的物理连接并复用**，业务代码只“借”连接、“还”连接，而不是真正开关物理通道。
 
-#### ![[SQL数据库知识-BASE#连接池对比]]
+#### 
 
 #### 常见实现
 
@@ -699,7 +682,7 @@ public class JdbcDemo {
 - **Druid**：阿里开源，功能丰富，带 SQL 监控、防注入。
 - **DBCP / C3P0**：较老，逐渐被淘汰。
 
-#### ![[SQL数据库知识-BASE#比较视角：HikariCP vs Druid]]
+#### 
 
 #### HikariCP 配置示例
 
@@ -715,13 +698,11 @@ public class JdbcDemo {
 </bean>
 ```
 
-#### ![[SQL数据库知识-BASE#连接池带来的新问题]]
+#### 
 
 > **口诀**：连接池把“建连”变“借还”，Hikari 快、Druid 全；泄露靠超时，死连接靠心跳，容量靠核最。
 
 #### 连接池借还时序图
-
-![[Week06-连接池.canvas]]
 
 > **看图记忆**：启动时一次性建连，之后每次请求只借还引用；真正开关物理连接由池管理。
 
@@ -731,11 +712,11 @@ public class JdbcDemo {
 
 ### SQL vs NoSQL
 
-#### ![[SQL数据库知识-BASE#比较视角：SQL vs NoSQL]]
+#### 
 
 ### 主从复制 vs 读写分离
 
-#### ![[SQL数据库知识-BASE#比较视角：主从复制 vs 读写分离]]
+#### 
 
 ```text
 应用层
@@ -746,13 +727,13 @@ public class JdbcDemo {
 
 ### Binlog 格式
 
-#### ![[SQL数据库知识-BASE#比较视角：Binlog ROW vs STATEMENT]]
+#### 
 
 ### 主从复制模式
 
-#### ![[SQL数据库知识-BASE#比较视角：异步 vs 半同步复制]]
+#### 
 
-#### ![[SQL数据库知识-BASE#比较视角：垂直分库 vs 水平分库]]
+#### 
 
 ---
 
@@ -772,9 +753,9 @@ public class JdbcDemo {
 
 ## 考前速查：数据库 BASE
 
-#### ![[SQL数据库知识-BASE#考前速查主表]]
+#### 
 
-### ![[SQL数据库知识-BASE#高频比较视角面试题速查]]
+### 
 
 > **考前口诀**：建库建表定类型，联查聚合加排序；聚簇回表覆盖优，隔离级别防并发；WAL 日志调参数，预编译批处理连接池。
 
@@ -845,16 +826,16 @@ source C:\Users\22414\dev\projects\docs\assets\network\db_test.sql;
 
 | 主题 | 入口 |
 | :--- | :--- |
-| CAP 定理 | [[2026-08-24 问答主题索引\|Q10 CAP]] |
-| CMS 收集器 | [[2026-08-24 问答主题索引\|Q16 CMS]] |
-| 分代收集算法 | [[2026-08-24 问答主题索引\|Q17 分代收集]] |
+| CAP 定理 | [Q10 CAP](<../通用八股/专题复习/2026-08-24 问答主题索引.md>) |
+| CMS 收集器 | [Q16 CMS](<../通用八股/专题复习/2026-08-24 问答主题索引.md>) |
+| 分代收集算法 | [Q17 分代收集](<../通用八股/专题复习/2026-08-24 问答主题索引.md>) |
 
 ### 关联专题复习
 
 | 主题 | 入口 |
 | :--- | :--- |
-| 子查询导致索引失效及优化方法 | [[子查询导致索引失效及优化方法]] |
-| 后端开发长期主义（工程能力透镜） | [[后端开发长期主义：从课程笔记到工程能力]] |
+| 子查询导致索引失效及优化方法 | [子查询导致索引失效及优化方法](<../通用八股/专题复习/子查询导致索引失效及优化方法.md>) |
+| 后端开发长期主义（工程能力透镜） | [后端开发长期主义：从课程笔记到工程能力](<../通用八股/专题复习/后端开发长期主义：从课程笔记到工程能力.md>) |
 
 ---
 
@@ -864,10 +845,10 @@ source C:\Users\22414\dev\projects\docs\assets\network\db_test.sql;
 
 ### Java 类型与 SQL 类型映射
 
-#### ![[SQL数据库知识-BASE#Java 类型与 SQL 类型映射]]
+#### 
 
 ### JDBC 执行步骤与 SQL 知识对应
 
-#### ![[SQL数据库知识-BASE#JDBC 执行步骤与 SQL 知识对应]]
+#### 
 
 > **衔接口诀**：驱动加载连数据库，PreparedStatement 防注入；查询 ResultSet 更新行数，事务提交回滚要记住；用完连接归还池，Java 代码把 SQL 护。
