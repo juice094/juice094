@@ -6,7 +6,7 @@ status: 系统/协议专项替换项（公开仓）
 governance: 正文 AI 直接维护，宿口径终审
 ---
 
-# syncthing-rust 高性能点对点文件同步系统
+# syncthing-rust P2P文件同步系统
 
 ## 已核验事实
 
@@ -22,7 +22,7 @@ governance: 正文 AI 直接维护，宿口径终审
 
 ## 定稿正文
 
-个人独立设计与维护，协议规范与行为语义对齐开源 Syncthing（Go 实现），非官方团队产出 · 2026.04–2026.12 · https://github.com/juice094/syncthing-rust
+个人独立设计与维护，协议规范与行为语义对齐开源 Syncthing（Go 实现），非官方组织产出 · 2026.04–2026.12 · https://github.com/juice094/syncthing-rust
 
 `Rust · Tokio · rustls · Protobuf · LZ4 · sled · Axum · Rayon · Argon2id/AES-GCM/SIV`
 

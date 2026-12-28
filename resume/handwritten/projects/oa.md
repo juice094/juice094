@@ -1,11 +1,11 @@
 ---
-project: 企业级团队协作平台 OA
+project: 组织协作平台 OA
 period: 2026.11
-status: 团队项目 · 核心开发
+status: 组织项目 · 核心开发
 governance: 正文 AI 直接维护，宿口径终审
 ---
 
-# 企业级团队协作平台 OA｜团队项目·核心开发·基于 JeecgBoot｜2026.11
+# 组织协作平台 OA｜组织项目·核心开发·基于 JeecgBoot｜2026.11
 
 ## 已核验事实
 
@@ -20,7 +20,7 @@ governance: 正文 AI 直接维护，宿口径终审
 
 ## 定稿正文
 
-团队项目 · 核心开发 · 基于 JeecgBoot · 2026.11
+组织项目 · 核心开发 · 基于 JeecgBoot · 2026.11
 
 `Java 17 · Spring Boot · MyBatis-Plus · Shiro · Flowable · MySQL · Redis · Vue 3 · Docker`
 

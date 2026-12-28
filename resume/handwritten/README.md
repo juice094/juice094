@@ -19,14 +19,14 @@
 | 文件 | 项目 | 当前定位 |
 |:---|:---|:---|
 | `profile.md` | 个人资料、技能与证书 | 主投/保底通用事实与锁定技能栏 |
-| `projects/dsh-platform.md` | DeepSeek Harness × Cordis Agent 平台实践 | Agent 主投头条 |
+| `projects/dsh-platform.md` | DeepSeek Harness Agent 运行时与工具调用 | Agent 主投头条 |
 | `projects/webcode.md` | WebCode 本地工具网关 | Agent 主投 / 公开开源项目 |
 | `projects/exam-system.md` | exam-system 在线测评与 AI 复习系统 | 主投/保底双用（Spring AI RAG） |
-| `projects/oa.md` | 企业级团队协作平台 OA | Java 保底核心（Flowable / 权限 / 一致性） |
+| `projects/oa.md` | 组织协作平台 OA | Java 保底核心（Flowable / 权限 / 一致性） |
 | `projects/shiguang-mall.md` | 拾光市集 shiguang-mall 商城 | Java 保底（事务 / 并发 / 推荐） |
 | `projects/syncthing-rust.md` | syncthing-rust P2P 同步 | 系统/协议专项替换项（公开开源） |
 | `projects/clarity.md` | Clarity（已归档） | 早期历史项目档案（不占当前主投简历位） |
 | `projects/devbase.md` | devbase（已收尾） | 早期历史项目档案（不占当前主投简历位） |
 | `projects/student-era.md` | 数据科学课程项目集 | 按需启用的广度补充，默认不进一页简历 |
 
-> 对外状态说明：两版整版稿源自 2026-12-24 交接确认的最新样张（v0.4 / v0.3），作为本仓定稿展示；投递到 BOSS 线上与正式附件替换仍以宿最终确认的版本为准。
+> 对外状态说明：两版整版稿源自 2026-12-24 交接确认的最新样张（v0.4 / v0.3），作为本仓定稿展示；2026-12-28 已按宿主三项拍板与追加指令同步照片（`../assets/resume-photo.jpg`）、GPA/证书与竞赛荣誉、技能第 12 条、新 DSH 项目正文、中性标题及“团队→组织、同学→成员”用语，并同步重出两份 `previews/` PDF（未 commit/push）。投递到 BOSS 线上与正式附件替换仍以宿最终确认的版本为准。
