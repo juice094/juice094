@@ -24,13 +24,9 @@
 <a id="projects"></a>
 ## 精选项目
 
-> 在维护项目的指标徽章由 shields.io 实时拉取 GitHub API 渲染；下载区固定为已核验版本。
-
 ### [syncthing-rust](https://github.com/juice094/syncthing-rust) [![Stars](https://img.shields.io/github/stars/juice094/syncthing-rust?style=flat-square&label=stars&labelColor=555&color=181717)](https://github.com/juice094/syncthing-rust) [![Release](https://img.shields.io/github/v/release/juice094/syncthing-rust?style=flat-square&label=release&labelColor=555&color=2ea44f)](https://github.com/juice094/syncthing-rust/releases) [![Last Commit](https://img.shields.io/github/last-commit/juice094/syncthing-rust?style=flat-square&label=last%20commit&labelColor=555&color=181717)](https://github.com/juice094/syncthing-rust/commits) [![Commits](https://img.shields.io/github/commit-activity/t/juice094/syncthing-rust?style=flat-square&label=commits&labelColor=555&color=181717)](https://github.com/juice094/syncthing-rust/commits)
 
 Syncthing BEP 协议的 Rust 实现，与官方 Go 守护进程线格式互通、可双向同步；零运行时依赖单静态二进制，带 TUI、REST API、系统托盘与 MCP Bridge。
-
-<sub>2026-12 持续维护依赖升级与跨平台 CI。</sub>
 
 ### [webcode](https://github.com/juice094/webcode) [![Stars](https://img.shields.io/github/stars/juice094/webcode?style=flat-square&label=stars&labelColor=555&color=181717)](https://github.com/juice094/webcode) [![Release](https://img.shields.io/github/v/release/juice094/webcode?style=flat-square&label=release&labelColor=555&color=2ea44f)](https://github.com/juice094/webcode/releases) [![Last Commit](https://img.shields.io/github/last-commit/juice094/webcode?style=flat-square&label=last%20commit&labelColor=555&color=181717)](https://github.com/juice094/webcode/commits) [![Commits](https://img.shields.io/github/commit-activity/t/juice094/webcode?style=flat-square&label=commits&labelColor=555&color=181717)](https://github.com/juice094/webcode/commits)
 
@@ -55,49 +51,11 @@ Syncthing BEP 协议的 Rust 实现，与官方 Go 守护进程线格式互通�
 
 > 以下工作位于私有工程仓或团队协作仓库，不附公开仓库链接；仅列职责与架构方向，详细口径以面试沟通与定稿简历为准。
 
-| 方向 | 实践内容 | 技术关键词 |
+| 方向 | 实践内容 | 技术栈 |
 |:---|:---|:---|
 | **Agent 运行时与插件平台** | 基于 DSH / Cordis 的插件 bundle 化与预设级热重载补丁；统一本地网关与 Rust Job Object 子进程守护；工具调用预算熔断、MCP 按需挂载与上下文开销治理；本地离线语音朗读与网页会话向原生会话页的投影复用。 | `Cordis` · `MCP` · `插件生命周期` · `Rust Job Object` · `上下文工程` |
 | **Java + AI 应用与后端一致性** | 考试系统独立 AI 复习服务（笔记 RAG、引用白名单、复习计划持久化与后端聚合）；团队 OA 的 Flowable 审批接入与本地事务对账、状态机条件更新与并发守卫、异步邮件与审计事件推送；商城交易一致性与安全上传链路。 | `Java` · `Spring Boot` · `Spring AI` · `MySQL` · `Redis` · `Flowable` |
 | **检索召回与工程验证** | SQLite FTS5 + 向量 RRF 混合召回、检索基线与 goldset 回归评测、记忆冲突与语料治理；为个人项目建立从证据索引到测试实测的复刻材料流水线。 | `FTS5` · `RRF` · `向量检索` · `RAG 评测` |
-
----
-
-<a id="quickstart"></a>
-## Show me the code
-
-### 1. webcode — 在 DSH 中直接安装
-
-1. 在 DSH 打开 **插件 → 添加插件**，粘贴仓库地址 `https://github.com/juice094/webcode` 并批准构建脚本。
-2. 在 Edge / Chrome 打开 `edge://extensions`（或 `chrome://extensions`），开启 **开发人员模式 → 加载解压缩的扩展**，选择日志中输出的 `bridge` 目录（默认位于 `%LOCALAPPDATA%\webcode\browser-extensions\bridge`）。
-3. 刷新网页 AI 对话页，点击工具栏 `webcode` 图标，选择工作区与角色并配对。
-
-详细步骤与独立 VS Code 模式见 [webcode README](https://github.com/juice094/webcode#readme)。
-
-### 2. syncthing-rust — 下载即用静态二进制
-
-> 当前已核验下载版本：**[v3.0.5](https://github.com/juice094/syncthing-rust/releases/tag/v3.0.5)** — *Data-Loss Hardening + E2E Race Elimination*（最新版本见 [Releases](https://github.com/juice094/syncthing-rust/releases)）
-
-```bash
-# Linux x86_64
-curl -LO https://github.com/juice094/syncthing-rust/releases/download/v3.0.5/syncthing-x86_64-linux
-chmod +x syncthing-x86_64-linux
-./syncthing-x86_64-linux --help
-```
-
-```powershell
-# Windows PowerShell (x86_64)
-curl.exe -LO https://github.com/juice094/syncthing-rust/releases/download/v3.0.5/syncthing-x86_64-windows.exe
-.\syncthing-x86_64-windows.exe --help
-```
-
-| 平台 | Release 资产 | 大小 |
-|:---|:---|---:|
-| Linux x86_64 | [`syncthing-x86_64-linux`](https://github.com/juice094/syncthing-rust/releases/download/v3.0.5/syncthing-x86_64-linux) | 12.3 MB |
-| macOS x86_64 | [`syncthing-x86_64-darwin`](https://github.com/juice094/syncthing-rust/releases/download/v3.0.5/syncthing-x86_64-darwin) | 10.5 MB |
-| Windows x86_64 | [`syncthing-x86_64-windows.exe`](https://github.com/juice094/syncthing-rust/releases/download/v3.0.5/syncthing-x86_64-windows.exe) | 15.3 MB |
-
----
 
 **延伸阅读**
 
