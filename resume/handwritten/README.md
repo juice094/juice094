@@ -13,6 +13,7 @@
 |:---|:---|:---|:---|
 | Agent 主投 | [resume-agent-v04.md](./resume-agent-v04.md) | [PDF](../previews/resume-agent-v04.pdf) | Agent 平台 / 运行时开发工程师（基于 S6-B v0.4，12-24 交接确认当前最新） |
 | Java 保底 | [resume-java-v03.md](./resume-java-v03.md) | [PDF](../previews/resume-java-v03.pdf) | Java + AI 应用开发工程师（基于 Java 保底 v0.3） |
+| 通用多语言 | [resume-general-v05.md](./resume-general-v05.md) | [PDF](../previews/resume-general-v05.pdf) | 智能应用与多语言扩展 v0.5（6 项目含智能家庭影院，附公开链接；job-hub 预览/手动绑定 PDF 用，不占自动画像槽） |
 
 ## 项目单文件
 
@@ -24,9 +25,10 @@
 | `projects/exam-system.md` | exam-system 在线测评与 AI 复习系统 | 主投/保底双用（Spring AI RAG） |
 | `projects/oa.md` | 组织协作平台 OA | Java 保底核心（Flowable / 权限 / 一致性） |
 | `projects/shiguang-mall.md` | 拾光市集 shiguang-mall 商城 | Java 保底（事务 / 并发 / 推荐） |
+| `projects/smart-home-theater.md` | 智能家庭影院 Smart Home Theater | 通用版多语言/Python 扩展项（第 6 项，公开开源） |
 | `projects/syncthing-rust.md` | syncthing-rust P2P 同步 | 系统/协议专项替换项（公开开源） |
 | `projects/clarity.md` | Clarity（已归档） | 早期历史项目档案（不占当前主投简历位） |
 | `projects/devbase.md` | devbase（已收尾） | 早期历史项目档案（不占当前主投简历位） |
 | `projects/student-era.md` | 数据科学课程项目集 | 按需启用的广度补充，默认不进一页简历 |
 
-> 对外状态说明：两版整版稿源自 2026-12-24 交接确认的最新样张（v0.4 / v0.3），作为本仓定稿展示；2026-12-28 已按宿主三项拍板与追加指令同步照片（`../assets/resume-photo.jpg`）、GPA/证书与竞赛荣誉、技能第 12 条、新 DSH 项目正文、中性标题及“团队→组织、同学→成员”用语，并同步重出两份 `previews/` PDF（未 commit/push）。投递到 BOSS 线上与正式附件替换仍以宿最终确认的版本为准。
+> 对外状态说明：Agent 主投 v0.4 与 Java 保底 v0.3 两版一页稿于 2026-12-28 同步照片（`../assets/resume-photo.jpg`）、证书与竞赛荣誉、新 DSH 项目正文与用语定稿，对应 `previews/` 同名 PDF。通用多语言版 `resume-general-v05.md` 于 2026-12-29 将第 6 项更新为智能家庭影院（v0.5），2026-12-30 从外部会话主稿迁入本目录作为唯一真源。job-hub 自动画像同步读取前两个带 `agent`/`java` 的样张；通用版与三份 PDF 均可在 job-hub「简历仓库」面板查看、对比 Diff 与绑定附件。投递前以宿主终审版本为准。
