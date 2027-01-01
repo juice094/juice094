@@ -21,5 +21,5 @@
 
 - **简历工作唯一主战场**：自 2026-12-30 起，简历定稿、通用版与草稿统一在本目录 `resume/` 维护；原外部 `.gray` 会话报告里的平行源稿已停止维护并归档，不再回写。
 - **job-hub 目录映射**：job-hub「简历仓库」面板默认联动本目录——`handwritten/` 显示为「定稿真源·只读」（面板禁止覆写，修改由文件系统直接写入后刷新即见，显示 Git M/U 徽标与 Diff）；`previews/` 显示 PDF；`agent/drafts/` 与 `agent/findings/` 分别映射候选草稿与素材发现。
-- **画像切换槽位保护**：job-hub 一键同步求职画像只从文件名含 `agent` 或 `java` 的 `handwritten/resume-*.md` 里各选版本号最高者（当前为 `resume-agent-v04.md` 与 `resume-java-v03.md`，对应附件 `previews/` 同名 PDF）。通用版 `resume-general-v05.md` 文件名刻意不含 `agent/java`，避免抢占主投槽；在 job-hub 里可正常预览正文与 PDF，如需把通用版 PDF 用于投递附件，在面板 PDF 行点「设为简历附件」即可手动绑定。
+- **画像切换槽位保护**：job-hub 默认主投/保底槽位仍只从文件名含 `agent` 或 `java` 的 `handwritten/resume-*.md` 里各选版本号最高者（当前为 `resume-agent-v04.md` 与 `resume-java-v03.md`，对应附件 `previews/` 同名 PDF）。通用版 `resume-general-v05.md` 作为独立 `general` 槽位展示，可手动选为当前画像、附件或平台模板底稿，不抢占默认槽位。
 - **平台模板**：`agent/drafts/platform-<key>.md`（`boss` / `51job` / `zhilian` / `liepin`）由 job-hub 导出与回读（含 `<!-- jhub:field -->` 标记），可直接在本区编辑后于面板同步，严禁把 `data/` 或 `YINYANG-INTERNAL.md` 内容粘贴进去。
